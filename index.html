@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mint Viento Studio — Links</title>
-  <meta name="description" content="Travel guides, illustrated books, watercolor clipart, and playful web apps by Mint Viento Studio." />
+  <title>Atlas Bracket — Global City Recommender</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
     :root {
       --bg: #F6F3EE;
@@ -17,6 +16,7 @@
       --muted: #646B66;
       --line: #E4DDD2;
       --accent: #C25E3F;
+      --accent-dark: #A1472C;
       --teal: #2F6F6B;
     }
 
@@ -27,171 +27,2311 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .link-card {
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    .font-display {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
     }
-    .link-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px -12px rgba(31, 36, 33, 0.18);
+
+    .choice-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .choice-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -14px rgba(31, 36, 33, 0.16);
       border-color: var(--accent);
     }
-    .link-card:active {
-      transform: scale(0.99);
+    .choice-card:active {
+      transform: translateY(-1px) scale(0.99);
     }
+
+    .pill {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-mesh-warm {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 224, 178, 0.55), transparent 52%),
+        radial-gradient(circle at 12% 85%, rgba(194, 94, 63, 0.45), transparent 50%),
+        linear-gradient(135deg, #2D332F 0%, #3E2C24 60%, #6A3A28 100%);
+    }
+    .hero-mesh-cool {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(173, 216, 214, 0.45), transparent 55%),
+        radial-gradient(circle at 18% 82%, rgba(47, 111, 107, 0.55), transparent 52%),
+        linear-gradient(135deg, #1E2C2E 0%, #264346 58%, #345A5E 100%);
+    }
+    .hero-mesh-desert {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(247, 212, 148, 0.48), transparent 52%),
+        radial-gradient(circle at 15% 85%, rgba(183, 98, 54, 0.52), transparent 50%),
+        linear-gradient(135deg, #3B281E 0%, #613B24 55%, #8F5B35 100%);
+    }
+    .hero-mesh-urban {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(226, 170, 134, 0.36), transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(71, 85, 105, 0.55), transparent 55%),
+        linear-gradient(135deg, #1C1F26 0%, #2E3440 55%, #463A3A 100%);
+    }
+
+    /* Hide scrollbar on compact mobile tab strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between px-4 py-8 sm:py-12">
+<body class="min-h-screen flex flex-col">
 
-  <main class="w-full max-w-md space-y-5">
-    <!-- Profile Header -->
-    <header class="text-center space-y-2.5">
-      <div class="w-12 h-12 mx-auto rounded-full bg-[var(--ink)] text-white flex items-center justify-center shadow-sm">
-        <i data-lucide="compass" class="w-5 h-5"></i>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--bg)]/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <button id="btnLogoHome" class="flex items-center gap-2 text-left group min-w-0 shrink">
+        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--ink)] text-white flex items-center justify-center shrink-0 group-hover:bg-[var(--accent)] transition-colors">
+          <i data-lucide="compass" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+        </span>
+        <span class="flex flex-col leading-tight min-w-0">
+          <span class="font-display font-semibold text-sm sm:text-base tracking-tight whitespace-nowrap truncate">Atlas Bracket</span>
+          <span class="text-[11px] text-[var(--muted)] hidden sm:inline">Month &amp; vibe city finder</span>
+        </span>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnOpenVisited" aria-label="Visited places" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--line)] bg-white hover:border-[var(--ink)] transition-colors whitespace-nowrap">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[var(--teal)] shrink-0"></i>
+          <span class="hidden sm:inline">Visited</span>
+          <span id="visitedCountBadge" class="px-1.5 py-0.5 rounded-full bg-[var(--bg)] text-[var(--ink)] text-[10px] font-semibold leading-none">0</span>
+        </button>
+        <button id="btnOpenSaved" aria-label="Saved cities" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--line)] bg-white hover:border-[var(--ink)] transition-colors whitespace-nowrap">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-[var(--accent)] shrink-0"></i>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="savedCountBadge" class="px-1.5 py-0.5 rounded-full bg-[var(--bg)] text-[var(--ink)] text-[10px] font-semibold leading-none">0</span>
+        </button>
       </div>
-      <div class="space-y-0.5">
-        <h1 class="text-xl font-bold tracking-tight">Mint Viento Studio</h1>
-        <p class="text-xs text-[var(--muted)] leading-relaxed">
-          Travel guides, illustrated books &amp; free interactive apps.
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- STEP 0: Setup & Hard Filters -->
+    <section id="viewSetup" class="fade-in space-y-5 sm:space-y-6">
+      <div class="max-w-xl">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)] mb-1">Global City Finder</p>
+        <h1 class="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-tight mb-1.5">
+          Where to next?
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted)] leading-snug">
+          Set your month &amp; vibe in 6 quick matchups.
         </p>
       </div>
-    </header>
 
-    <!-- Interactive Apps (2×2 compact grid) -->
-    <section class="space-y-2">
-      <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">Interactive Apps</h2>
+      <div class="bg-white border border-[var(--line)] rounded-3xl p-5 sm:p-7 shadow-sm space-y-7">
+        <!-- Month -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <label class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)] flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> 1. Travel Month
+            </label>
+            <span id="monthLabelHint" class="text-xs text-[var(--teal)] font-medium"></span>
+          </div>
+          <div id="monthGrid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-2"></div>
+        </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <a href="https://yarimu-maker.github.io/atlas-bracket/" target="_blank" rel="noopener noreferrer"
-           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
-          <div class="flex items-center justify-between">
-            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
-              <i data-lucide="map-pin" class="w-4 h-4"></i>
+        <!-- Departure Hub + Flight Time -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-[var(--line)]">
+          <div>
+            <label for="departureSelect" class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)] flex items-center gap-1.5 mb-2.5">
+              <i data-lucide="plane-takeoff" class="w-3.5 h-3.5"></i> 2. Departing From
+            </label>
+            <select id="departureSelect" class="w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-[var(--accent)]">
+            </select>
+            <p class="text-xs text-[var(--muted)] mt-1.5">Used only to estimate non-stop flight hours (great-circle).</p>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)] flex items-center gap-1.5 mb-2.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> 3. Flight Time Band
+            </label>
+            <div id="flightBandGroup" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Depth Level -->
+        <div class="pt-5 border-t border-[var(--line)]">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <label class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)] flex items-center gap-1.5">
+              <i data-lucide="map" class="w-3.5 h-3.5"></i> 4. How Off the Radar?
+            </label>
+            <span class="text-xs text-[var(--muted)]">Been to 50+ countries? Try <em>Off the Radar</em>.</span>
+          </div>
+          <div id="depthGroup" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Quick Country Exclusion -->
+        <div class="pt-5 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="filter" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+            <span class="text-sm text-[var(--muted)]">
+              <strong id="poolCountText" class="text-[var(--ink)] font-semibold">48 cities</strong> match your current filters
+              <span id="excludedSummaryText" class="text-xs"></span>
             </span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
           </div>
-          <div class="mt-2.5">
-            <span class="block text-[13px] font-semibold leading-tight">Atlas Bracket</span>
-            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Next city in 6 picks</span>
+          <div class="flex items-center gap-2.5">
+            <button id="btnStartQuickSurprise" class="px-4 py-2.5 rounded-full text-sm font-medium border border-[var(--line)] bg-white hover:border-[var(--ink)] transition-colors">
+              Surprise me
+            </button>
+            <button id="btnStartBracket" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold bg-[var(--ink)] text-white hover:bg-[var(--accent)] transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed">
+              <span>Start 6-Round Bracket</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
           </div>
-        </a>
-
-        <a href="https://mintviento-cocktails.netlify.app/" target="_blank" rel="noopener noreferrer"
-           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
-          <div class="flex items-center justify-between">
-            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
-              <i data-lucide="martini" class="w-4 h-4"></i>
-            </span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
-          </div>
-          <div class="mt-2.5">
-            <span class="block text-[13px] font-semibold leading-tight">Cocktail Quiz</span>
-            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Flavor matching game</span>
-          </div>
-        </a>
-
-        <a href="https://yarimu-maker.github.io/aerrhythm/" target="_blank" rel="noopener noreferrer"
-           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
-          <div class="flex items-center justify-between">
-            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
-              <i data-lucide="music" class="w-4 h-4"></i>
-            </span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
-          </div>
-          <div class="mt-2.5">
-            <span class="block text-[13px] font-semibold leading-tight">AerRhythm</span>
-            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Play the rhythm game</span>
-          </div>
-        </a>
-
-        <a href="https://yarimu-maker.github.io/mood-player/" target="_blank" rel="noopener noreferrer"
-           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
-          <div class="flex items-center justify-between">
-            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
-              <i data-lucide="headphones" class="w-4 h-4"></i>
-            </span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
-          </div>
-          <div class="mt-2.5">
-            <span class="block text-[13px] font-semibold leading-tight">Mood Player</span>
-            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Songs for your mood</span>
-          </div>
-        </a>
+        </div>
       </div>
     </section>
 
-    <!-- Guides, Books & Shop -->
-    <section class="space-y-2">
-      <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">Guides, Books &amp; Shop</h2>
+    <!-- STEP 1: Head-to-Head Bracket -->
+    <section id="viewBracket" class="hidden fade-in max-w-2xl mx-auto space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <button id="btnBracketBack" class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span id="bracketBackLabel">Filters</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="roundPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-[var(--line)] text-[var(--ink)]">Round 1 of 6</span>
+        </div>
+      </div>
 
-      <a href="https://www.etsy.com/shop/MintVientoStudio" target="_blank" rel="noopener noreferrer"
-         class="link-card flex items-center gap-3 bg-[var(--ink)] text-white border border-[var(--ink)] rounded-2xl p-3 hover:bg-[var(--accent)] hover:border-[var(--accent)]">
-        <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-          <i data-lucide="store" class="w-4 h-4"></i>
-        </span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-sm font-semibold leading-tight">Mint Viento Studio on Etsy</span>
-          <span class="block text-xs text-white/75 truncate mt-0.5">Clipart packs &amp; travel guides</span>
-        </span>
-        <i data-lucide="arrow-up-right" class="w-4 h-4 text-white/80 shrink-0"></i>
-      </a>
+      <!-- Progress bar -->
+      <div class="w-full h-1 bg-[var(--line)] rounded-full overflow-hidden">
+        <div id="bracketProgressBar" class="h-full bg-[var(--accent)] transition-all duration-300" style="width: 16.6%;"></div>
+      </div>
 
-      <a href="https://yarimu.gumroad.com" target="_blank" rel="noopener noreferrer"
-         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
-        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
-          <i data-lucide="gift" class="w-4 h-4"></i>
-        </span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-sm font-semibold leading-tight">Mint Viento on Gumroad</span>
-          <span class="block text-xs text-[var(--muted)] truncate mt-0.5">Freebies ($0+), printables &amp; books</span>
-        </span>
-        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
-      </a>
+      <div class="text-center space-y-1 pt-1">
+        <p id="roundAxisTag" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]"></p>
+        <h2 id="roundQuestion" class="font-display text-xl sm:text-2xl font-semibold tracking-tight leading-snug"></h2>
+        <p class="hidden sm:block text-[11px] text-[var(--muted)]">Use <kbd class="px-1.5 py-0.5 rounded border border-[var(--line)] bg-white text-[10px]">←</kbd> / <kbd class="px-1.5 py-0.5 rounded border border-[var(--line)] bg-white text-[10px]">→</kbd> keys or tap</p>
+      </div>
 
-      <a href="https://www.etsy.com/listing/4639698509/rishikesh-or-mysuru-yoga-in-india-field" target="_blank" rel="noopener noreferrer"
-         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
-        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-        </span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-sm font-semibold leading-tight">India Yoga Field Guide</span>
-          <span class="block text-xs text-[var(--muted)] truncate mt-0.5">Rishikesh or Mysuru · Etsy PDF</span>
-        </span>
-        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
-      </a>
+      <div class="flex flex-col sm:grid sm:grid-cols-2 gap-2.5 sm:gap-3.5 relative pt-1">
+        <button id="choiceLeft" class="choice-card text-left bg-white border border-[var(--line)] rounded-2xl p-4 sm:p-5 flex items-center sm:items-start sm:flex-col gap-3.5 focus:outline-none">
+        </button>
 
-      <a href="https://yarimu.gumroad.com/l/never-lost" target="_blank" rel="noopener noreferrer"
-         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
-        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
-        </span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-sm font-semibold leading-tight">Never Lost</span>
-          <span class="block text-xs text-[var(--muted)] truncate mt-0.5">Illustrated picture book · $0+ Gumroad</span>
-        </span>
-        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
-      </a>
+        <!-- Compact VS divider -->
+        <div class="flex sm:hidden items-center justify-center gap-2 -my-1">
+          <span class="h-px flex-1 bg-[var(--line)]"></span>
+          <span class="text-[10px] font-bold tracking-widest text-[var(--muted)]">VS</span>
+          <span class="h-px flex-1 bg-[var(--line)]"></span>
+        </div>
+        <div class="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[var(--ink)] text-white text-[10px] font-bold tracking-wider items-center justify-center shadow-sm border-2 border-[var(--bg)]">
+          VS
+        </div>
+
+        <button id="choiceRight" class="choice-card text-left bg-white border border-[var(--line)] rounded-2xl p-4 sm:p-5 flex items-center sm:items-start sm:flex-col gap-3.5 focus:outline-none">
+        </button>
+      </div>
+
+      <div class="flex justify-center pt-1">
+        <button id="btnRoundSkip" class="text-[11px] font-medium text-[var(--muted)] hover:text-[var(--ink)] underline underline-offset-4">
+          Either works — skip this round
+        </button>
+      </div>
     </section>
 
-    <!-- Compact Social Pills -->
-    <nav aria-label="Social links" class="flex items-center justify-center gap-2.5 pt-1">
-      <a href="https://youtube.com/@mintviento" target="_blank" rel="noopener noreferrer"
-         class="link-card inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[var(--line)] text-xs font-medium text-[var(--ink)]">
-        <i data-lucide="play" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-        <span>YouTube</span>
-      </a>
-      <a href="https://www.pinterest.com/mintviento/" target="_blank" rel="noopener noreferrer"
-         class="link-card inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[var(--line)] text-xs font-medium text-[var(--ink)]">
-        <i data-lucide="bookmark" class="w-3.5 h-3.5 text-[var(--teal)]"></i>
-        <span>Pinterest</span>
-      </a>
-    </nav>
+    <!-- STEP 2: Results -->
+    <section id="viewResults" class="hidden fade-in space-y-5 sm:space-y-6">
+      <!-- Compact Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[var(--line)] text-[11px] font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--teal)]"></span>
+            <span id="personaLabel">Your Travel Vibe</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-3xl font-bold leading-tight">Your <span id="resultMonthName"></span> match</h2>
+        </div>
+      </div>
+
+      <!-- Hero Match Card FIRST -->
+      <div id="heroResultCard" class="rounded-3xl overflow-hidden shadow-md border border-[var(--line)] bg-white"></div>
+
+      <!-- Actions + Inline Quick Adjusters BELOW the result -->
+      <div class="bg-white border border-[var(--line)] rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="grid grid-cols-3 gap-2">
+          <label class="flex flex-col gap-1">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Month</span>
+            <select id="resultMonthSelect" class="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-[var(--accent)]"></select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Depth</span>
+            <select id="resultDepthSelect" class="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-[var(--accent)]">
+              <option value="all">All tiers</option>
+              <option value="iconic">Iconic</option>
+              <option value="second">Second City</option>
+              <option value="radar">Off the Radar</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Flight</span>
+            <select id="resultFlightSelect" class="w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-[var(--accent)]">
+              <option value="any">Anywhere</option>
+              <option value="short">Under 4h</option>
+              <option value="mid">4–8h</option>
+              <option value="long">8h+</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2 border-t border-[var(--line)]">
+          <button id="btnTweakFilters" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold border border-[var(--line)] bg-[var(--bg)] hover:border-[var(--ink)] transition-colors">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Tweak Filters
+          </button>
+          <button id="btnRetakeBracket" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-[var(--ink)] text-white hover:bg-[var(--accent)] transition-colors">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Play Again
+          </button>
+        </div>
+      </div>
+
+      <!-- Runner-ups -->
+      <div class="space-y-3">
+        <h3 class="font-display text-lg font-bold">Also worth considering</h3>
+        <div id="runnerUpsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="pt-6 text-center text-[11px] text-[var(--muted)]">
-    <span>&copy; Mint Viento Studio</span>
+  <!-- Footer -->
+  <footer class="border-t border-[var(--line)] py-5 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-[var(--muted)]">
+      <span>Flight durations are approximate great-circle estimates.</span>
+      <a href="https://www.etsy.com/shop/MintVientoStudio" target="_blank" rel="noopener noreferrer" class="text-[var(--muted)] hover:text-[var(--accent)] transition-colors underline underline-offset-2 decoration-[var(--line)] hover:decoration-[var(--accent)]">
+        Mint Viento Studio
+      </a>
+    </div>
   </footer>
 
+  <!-- Modal: Visited / Exclude Countries -->
+  <div id="modalVisited" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[82vh] flex flex-col border border-[var(--line)] shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-semibold">Already Visited</h3>
+          <p class="text-xs text-[var(--muted)]">Check places to exclude them from recommendations.</p>
+        </div>
+        <button id="btnCloseVisited" class="w-8 h-8 rounded-full hover:bg-[var(--bg)] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 border-b border-[var(--line)] flex items-center gap-2">
+        <input id="visitedSearchInput" type="text" placeholder="Search city or country..." class="flex-1 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-2 text-sm focus:outline-none focus:border-[var(--accent)]" />
+        <button id="btnClearVisited" class="px-3 py-2 rounded-xl text-xs font-medium text-[var(--accent)] hover:bg-[var(--bg)]">Clear all</button>
+      </div>
+      <div id="visitedListContainer" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Saved Wishlist -->
+  <div id="modalSaved" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[82vh] flex flex-col border border-[var(--line)] shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-semibold">Saved Shortlist</h3>
+          <p class="text-xs text-[var(--muted)]">Cities you bookmarked from your brackets.</p>
+        </div>
+        <button id="btnCloseSaved" class="w-8 h-8 rounded-full hover:bg-[var(--bg)] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="savedListContainer" class="p-5 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[var(--ink)] text-white text-xs font-medium shadow-lg"></div>
+
   <script>
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    const HUBS = [
+      { id: "any", label: "Anywhere (Skip distance filter)", lat: null, lon: null },
+      { id: "nyc", label: "New York — US East", lat: 40.71, lon: -74.01 },
+      { id: "lax", label: "Los Angeles — US West", lat: 34.05, lon: -118.24 },
+      { id: "lon", label: "London — Europe", lat: 51.51, lon: -0.13 },
+      { id: "dxb", label: "Dubai — Middle East", lat: 25.20, lon: 55.27 },
+      { id: "tyo", label: "Tokyo — East Asia", lat: 35.68, lon: 139.65 },
+      { id: "sin", label: "Singapore — Southeast Asia", lat: 1.35, lon: 103.82 },
+      { id: "gru", label: "São Paulo — South America", lat: -23.55, lon: -46.63 },
+      { id: "syd", label: "Sydney — Oceania", lat: -33.87, lon: 151.21 },
+      { id: "jnb", label: "Johannesburg — Africa", lat: -26.20, lon: 28.05 }
+    ];
+
+    const FLIGHT_BANDS = [
+      { id: "any", label: "Anywhere", sub: "No limit" },
+      { id: "short", label: "Under 4h", sub: "Quick hop" },
+      { id: "mid", label: "4–8h", sub: "Mid-haul" },
+      { id: "long", label: "8h+", sub: "Long-haul" }
+    ];
+
+    const DEPTH_TIERS = [
+      { id: "all", label: "Surprise Mix", sub: "All tiers" },
+      { id: "iconic", label: "Iconic", sub: "Classic legends" },
+      { id: "second", label: "Second City", sub: "Beyond capitals" },
+      { id: "radar", label: "Off the Radar", sub: "For 50+ countries" }
+    ];
+
+    // 6 Head-to-Head Rounds (incorporating Nature/Culture, Mountain/Water, I/E, J/P, Climate, Familiarity)
+    const ROUNDS = [
+      {
+        id: "axis_focus",
+        tag: "Round 1 · Setting",
+        question: "Which pulls you in first?",
+        left: {
+          key: "nature",
+          icon: "trees",
+          title: "Wilderness",
+          desc: "Parks, trails, open skies"
+        },
+        right: {
+          key: "culture",
+          icon: "landmark",
+          title: "City & Culture",
+          desc: "Old towns, art, street life"
+        }
+      },
+      {
+        id: "axis_geo",
+        tag: "Round 2 · Landscape",
+        question: "Pick your element.",
+        left: {
+          key: "mountain",
+          icon: "mountain",
+          title: "Mountain & Desert",
+          desc: "Peaks, canyons, high plains"
+        },
+        right: {
+          key: "water",
+          icon: "waves",
+          title: "Coast & River",
+          desc: "Islands, harbors, lakes"
+        }
+      },
+      {
+        id: "axis_social",
+        tag: "Round 3 · Energy",
+        question: "How do you recharge?",
+        left: {
+          key: "quiet",
+          icon: "moon",
+          title: "Quiet Solitude",
+          desc: "Slow mornings, low crowds"
+        },
+        right: {
+          key: "social",
+          icon: "sparkles",
+          title: "Markets & Buzz",
+          desc: "Lively squares, late nights"
+        }
+      },
+      {
+        id: "axis_pace",
+        tag: "Round 4 · Rhythm",
+        question: "Your ideal day?",
+        left: {
+          key: "structured",
+          icon: "route",
+          title: "Planned Sights",
+          desc: "Clear route, key highlights"
+        },
+        right: {
+          key: "spontaneous",
+          icon: "footprints",
+          title: "Slow Wandering",
+          desc: "Backstreets, no schedule"
+        }
+      },
+      {
+        id: "axis_temp",
+        tag: "Round 5 · Climate",
+        question: "Which air feels better?",
+        left: {
+          key: "warm",
+          icon: "sun",
+          title: "Warm & Sunny",
+          desc: "Golden light, terrace air"
+        },
+        right: {
+          key: "cool",
+          icon: "snowflake",
+          title: "Crisp & Cool",
+          desc: "Mist, sweater weather"
+        }
+      },
+      {
+        id: "axis_novelty",
+        tag: "Round 6 · Edge",
+        question: "Comfort or surprise?",
+        left: {
+          key: "comfort",
+          icon: "coffee",
+          title: "Easy Landing",
+          desc: "Smooth transit, calm stays"
+        },
+        right: {
+          key: "frontier",
+          icon: "flame",
+          title: "New Frontier",
+          desc: "Unfamiliar, bold, raw"
+        }
+      }
+    ];
+
+    // Curated Global City Database (48 cities, 1-12 months, balanced across Iconic / Second City / Off the Radar)
+    const CITIES = [
+      // --- ICONIC ---
+      {
+        id: "kyoto", city: "Kyoto", country: "Japan", region: "East Asia", depth: "iconic",
+        lat: 35.01, lon: 135.77, bestMonths: [3,4,5,10,11], theme: "urban",
+        traits: ["culture", "mountain", "quiet", "structured", "cool", "comfort"],
+        tagline: "Cedar temples, lantern alleys, and seasonal stillness.",
+        seasonNote: "Blossom light in spring or crimson maples in late autumn make walking effortless.",
+        soundtrack: "Ambient koto & rainy cafe jazz"
+      },
+      {
+        id: "lisbon", city: "Lisbon", country: "Portugal", region: "Europe", depth: "iconic",
+        lat: 38.72, lon: -9.14, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Tiled hills, Atlantic light, and slow miradouro sunsets.",
+        seasonNote: "Warm terraces and crisp Atlantic breeze without midsummer heat.",
+        soundtrack: "Acoustic guitar & breezy bossa-fado"
+      },
+      {
+        id: "queenstown", city: "Queenstown", country: "New Zealand", region: "Oceania", depth: "iconic",
+        lat: -45.03, lon: 168.66, bestMonths: [1,2,3,11,12], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "structured", "cool", "comfort"],
+        tagline: "Glacial lakes framed by razor-sharp Southern Alps.",
+        seasonNote: "Long summer evenings ideal for alpine hikes and lake ferries.",
+        soundtrack: "Wide-screen indie folk & road-trip guitar"
+      },
+      {
+        id: "istanbul", city: "Istanbul", country: "Turkey", region: "Europe / Middle East", depth: "iconic",
+        lat: 41.01, lon: 28.98, bestMonths: [4,5,9,10], theme: "desert",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Where ferries stitch two continents under copper domes.",
+        seasonNote: "Tulip gardens in spring and golden Bosporus evenings in early autumn.",
+        soundtrack: "Oud grooves & warm Anatolian psych-pop"
+      },
+      {
+        id: "cusco", city: "Cusco", country: "Peru", region: "South America", depth: "iconic",
+        lat: -13.53, lon: -71.97, bestMonths: [5,6,7,8,9], theme: "desert",
+        traits: ["culture", "mountain", "social", "structured", "cool", "frontier"],
+        tagline: "High-altitude Inca stone walls and crisp Andean skies.",
+        seasonNote: "Dry season brings clear mountain horizons and bright winter sun.",
+        soundtrack: "Highland flute & slow acoustic rhythms"
+      },
+      {
+        id: "cape-town", city: "Cape Town", country: "South Africa", region: "Africa", depth: "iconic",
+        lat: -33.92, lon: 18.42, bestMonths: [1,2,3,11,12], theme: "warm",
+        traits: ["nature", "water", "social", "structured", "warm", "comfort"],
+        tagline: "Flat-topped mountains crashing straight into two oceans.",
+        seasonNote: "Peak coastal sunshine, breezy wine valleys, and dramatic sunsets.",
+        soundtrack: "Warm afro-soul & coastal synth grooves"
+      },
+      {
+        id: "vancouver", city: "Vancouver", country: "Canada", region: "North America", depth: "iconic",
+        lat: 49.28, lon: -123.12, bestMonths: [6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Pacific mist, cedar boardwalks, and mountain skylines.",
+        seasonNote: "Mild dry summer days stretch past 9 PM over English Bay.",
+        soundtrack: "Soft Pacific indie & lo-fi coffeehouse"
+      },
+      {
+        id: "marrakech", city: "Marrakech", country: "Morocco", region: "Africa", depth: "iconic",
+        lat: 31.63, lon: -7.98, bestMonths: [2,3,4,10,11], theme: "desert",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Rose-walled riads, spice souks, and Atlas silhouettes.",
+        seasonNote: "Pleasant daytime warmth before summer desert heat peaks.",
+        soundtrack: "Gnawa percussion & twilight desert chill"
+      },
+      {
+        id: "reykjavik", city: "Reykjavík", country: "Iceland", region: "Europe", depth: "iconic",
+        lat: 64.15, lon: -21.94, bestMonths: [1,2,3,9,10,11,12], theme: "cool",
+        traits: ["nature", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Geothermal warmth against dark skies and volcanic coasts.",
+        seasonNote: "Aurora season peaks under long, sharp northern nights.",
+        soundtrack: "Ethereal post-rock & Nordic ambient"
+      },
+      {
+        id: "oaxaca", city: "Oaxaca City", country: "Mexico", region: "North America", depth: "iconic",
+        lat: 17.07, lon: -96.73, bestMonths: [1,2,3,10,11,12], theme: "desert",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Smoky mezcal, hand-loomed textiles, and golden courtyards.",
+        seasonNote: "Dry, mild valleys and vibrant autumn/winter cultural calendars.",
+        soundtrack: "Warm boleros & brass plaza evenings"
+      },
+      {
+        id: "edinburgh", city: "Edinburgh", country: "Scotland", region: "Europe", depth: "iconic",
+        lat: 55.95, lon: -3.19, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Volcanic crags, stone closes, and literary pub warmth.",
+        seasonNote: "Long northern twilight and lively summer arts energy.",
+        soundtrack: "Chamber folk & rainy vinyl classics"
+      },
+      {
+        id: "chiang-mai", city: "Chiang Mai", country: "Thailand", region: "Southeast Asia", depth: "iconic",
+        lat: 18.79, lon: 98.99, bestMonths: [11,12,1,2], theme: "warm",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Misty northern hills, night bazaars, and slow craft cafes.",
+        seasonNote: "Cool, dry winter evenings with lantern-lit temple streets.",
+        soundtrack: "Warm acoustic indie & night-market lo-fi"
+      },
+      {
+        id: "singapore", city: "Singapore", country: "Singapore", region: "Southeast Asia", depth: "iconic",
+        lat: 1.35, lon: 103.82, bestMonths: [2,3,4,7,8], theme: "urban",
+        traits: ["culture", "water", "social", "structured", "warm", "comfort"],
+        tagline: "Tropical glass conservatories beside midnight hawker steam.",
+        seasonNote: "Slightly drier windows for evening bay walks and skyline terraces.",
+        soundtrack: "Crisp city-pop & late-night electronic jazz"
+      },
+      {
+        id: "dubrovnik", city: "Dubrovnik", country: "Croatia", region: "Europe", depth: "iconic",
+        lat: 42.65, lon: 18.09, bestMonths: [5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "social", "structured", "warm", "comfort"],
+        tagline: "Limestone sea walls glowing above glass-clear Adriatic water.",
+        seasonNote: "Warm swimming temperatures with far gentler shoulder-season crowds.",
+        soundtrack: "Mediterranean guitar & sunlit downtempo"
+      },
+
+      {
+        id: "paris", city: "Paris", country: "France", region: "Europe", depth: "iconic",
+        lat: 48.86, lon: 2.35, bestMonths: [4,5,6,9,10], theme: "urban",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Seine bridges, bookstall boulevards, and corner-bistro dusk.",
+        seasonNote: "Mild sunlit afternoons and café terraces in spring and autumn.",
+        soundtrack: "French touch downtempo & warm jazz"
+      },
+      {
+        id: "london", city: "London", country: "United Kingdom", region: "Europe", depth: "iconic",
+        lat: 51.51, lon: -0.13, bestMonths: [5,6,7,8,9], theme: "urban",
+        traits: ["culture", "water", "social", "structured", "cool", "comfort"],
+        tagline: "Royal parks, free museums, and kinetic East End markets.",
+        seasonNote: "Long summer evenings and lively outdoor pub gardens.",
+        soundtrack: "UK garage-soul & indie classics"
+      },
+      {
+        id: "rome", city: "Rome", country: "Italy", region: "Europe", depth: "iconic",
+        lat: 41.90, lon: 12.50, bestMonths: [3,4,5,10,11], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Marble fountains, amber piazzas, and 2,000 years of street life.",
+        seasonNote: "Warm walking days without July–August heat.",
+        soundtrack: "Timeless Italian cinema strings & acoustic"
+      },
+      {
+        id: "madrid", city: "Madrid", country: "Spain", region: "Europe", depth: "iconic",
+        lat: 40.42, lon: -3.70, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Grand art boulevards, sunlit parks, and midnight terrace energy.",
+        seasonNote: "Crisp sky-blue spring and autumn evenings ideal for tapas crawls.",
+        soundtrack: "Spanish indie-pop & upbeat acoustic"
+      },
+      {
+        id: "amsterdam", city: "Amsterdam", country: "Netherlands", region: "Europe", depth: "iconic",
+        lat: 52.37, lon: 4.90, bestMonths: [4,5,6,7,8,9], theme: "cool",
+        traits: ["culture", "water", "social", "spontaneous", "cool", "comfort"],
+        tagline: "Gabled canal rings, bike lanes, and warm brown-café corners.",
+        seasonNote: "Tulip season in spring and breezy long summer twilight.",
+        soundtrack: "Smooth Dutch indie & mellow beats"
+      },
+      {
+        id: "prague", city: "Prague", country: "Czechia", region: "Europe", depth: "iconic",
+        lat: 50.08, lon: 14.44, bestMonths: [4,5,6,9,10], theme: "urban",
+        traits: ["culture", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Gothic spires, stone river bridges, and moody beer-hall glow.",
+        seasonNote: "Golden autumn foliage softens the crowd-free river walks.",
+        soundtrack: "Chamber jazz & atmospheric piano"
+      },
+      {
+        id: "vienna", city: "Vienna", country: "Austria", region: "Europe", depth: "iconic",
+        lat: 48.21, lon: 16.37, bestMonths: [4,5,6,9,10,12], theme: "urban",
+        traits: ["culture", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Imperial coffeehouses, sleek museums, and effortless tram calm.",
+        seasonNote: "Crisp cultural seasons in autumn or glowing December markets.",
+        soundtrack: "Modern classical & slow coffeehouse jazz"
+      },
+      {
+        id: "athens", city: "Athens", country: "Greece", region: "Europe", depth: "iconic",
+        lat: 37.98, lon: 23.73, bestMonths: [3,4,5,10,11], theme: "warm",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Sun-bleached marble hills above breezy rooftop cocktail neighborhoods.",
+        seasonNote: "Mild, luminous days for climbing ruins and island ferries.",
+        soundtrack: "Warm Aegean indie & sunset grooves"
+      },
+      {
+        id: "tokyo", city: "Tokyo", country: "Japan", region: "East Asia", depth: "iconic",
+        lat: 35.68, lon: 139.65, bestMonths: [3,4,5,10,11], theme: "urban",
+        traits: ["culture", "water", "social", "structured", "cool", "comfort"],
+        tagline: "Neon side-alleys sitting calmly beside cedar shrine gardens.",
+        seasonNote: "Crisp, clear skies with blossoms in spring or golden ginkgo in fall.",
+        soundtrack: "City-pop, vinyl jazz & ambient electronic"
+      },
+      {
+        id: "seoul", city: "Seoul", country: "South Korea", region: "East Asia", depth: "iconic",
+        lat: 37.57, lon: 126.98, bestMonths: [4,5,9,10], theme: "urban",
+        traits: ["culture", "mountain", "social", "spontaneous", "cool", "comfort"],
+        tagline: "Granite peaks framing palace courtyards, cafés, and late markets.",
+        seasonNote: "Breezy blue-sky spring and crisp autumn foliage across the river.",
+        soundtrack: "K-indie, soft R&B & late-night lo-fi"
+      },
+      {
+        id: "bangkok", city: "Bangkok", country: "Thailand", region: "Southeast Asia", depth: "iconic",
+        lat: 13.76, lon: 100.50, bestMonths: [11,12,1,2], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Riverboats, gold temple spires, and electric midnight street food.",
+        seasonNote: "Lower humidity and clear winter nights along the Chao Phraya.",
+        soundtrack: "Thai funk-soul & warm rooftop beats"
+      },
+      {
+        id: "taipei", city: "Taipei", country: "Taiwan", region: "East Asia", depth: "iconic",
+        lat: 25.03, lon: 121.57, bestMonths: [10,11,12,3,4], theme: "urban",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Steam-filled night markets ringed by misty green hot-spring hills.",
+        seasonNote: "Comfortable, mild shoulder months with brisk trail breezes.",
+        soundtrack: "Taiwanese indie-pop & warm tape jazz"
+      },
+      {
+        id: "hanoi", city: "Hanoi", country: "Vietnam", region: "Southeast Asia", depth: "iconic",
+        lat: 21.03, lon: 105.85, bestMonths: [10,11,12,2,3], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Tree-shaded lakes, yellow French villas, and tiny sidewalk stools.",
+        seasonNote: "Cool, dry autumn and crisp late-winter coffee mornings.",
+        soundtrack: "Mellow acoustic guitar & lo-fi café beats"
+      },
+      {
+        id: "kathmandu", city: "Kathmandu", country: "Nepal", region: "South Asia", depth: "iconic",
+        lat: 27.72, lon: 85.32, bestMonths: [10,11,12,3,4], theme: "desert",
+        traits: ["culture", "mountain", "social", "spontaneous", "cool", "frontier"],
+        tagline: "Brick stupas, incense courtyards, and prayer flags in valley mist.",
+        seasonNote: "Clear post-monsoon skies reveal distant Himalayan silhouettes.",
+        soundtrack: "Acoustic Himalayan folk & warm ambient"
+      },
+      {
+        id: "cairo", city: "Cairo", country: "Egypt", region: "Africa / Middle East", depth: "iconic",
+        lat: 30.04, lon: 31.24, bestMonths: [10,11,12,1,2,3], theme: "desert",
+        traits: ["culture", "water", "social", "structured", "warm", "frontier"],
+        tagline: "Ancient pyramids, Nile feluccas, and roaring bazaar energy.",
+        seasonNote: "Pleasant, sunny winter days before intense desert heat arrives.",
+        soundtrack: "Classic Arabic strings & desert funk"
+      },
+      {
+        id: "amman", city: "Amman", country: "Jordan", region: "Middle East", depth: "iconic",
+        lat: 31.95, lon: 35.93, bestMonths: [3,4,5,9,10,11], theme: "desert",
+        traits: ["culture", "mountain", "social", "structured", "warm", "frontier"],
+        tagline: "Limestone hills, Roman amphitheaters, and warm café hospitality.",
+        seasonNote: "Mild, clear weather ideal for city walks and Dead Sea trips.",
+        soundtrack: "Modern Levantine indie & oud chill"
+      },
+      {
+        id: "nairobi", city: "Nairobi", country: "Kenya", region: "Africa", depth: "iconic",
+        lat: -1.29, lon: 36.82, bestMonths: [1,2,6,7,8,9], theme: "warm",
+        traits: ["nature", "mountain", "social", "structured", "warm", "frontier"],
+        tagline: "Acacia plains and wild rhinos framed by a buzzing creative skyline.",
+        seasonNote: "Dry seasons bring crisp game-viewing light and cool evenings.",
+        soundtrack: "East African afro-soul & indie grooves"
+      },
+      {
+        id: "doha", city: "Doha", country: "Qatar", region: "Middle East", depth: "iconic",
+        lat: 25.29, lon: 51.53, bestMonths: [11,12,1,2,3], theme: "desert",
+        traits: ["culture", "water", "quiet", "structured", "warm", "comfort"],
+        tagline: "Iconic desert-rose museums gliding across a glassy gulf bay.",
+        seasonNote: "Gentle 22°C winter evenings along the Corniche and Souq Waqif.",
+        soundtrack: "Clean ambient electronic & soft oud"
+      },
+      {
+        id: "new-york", city: "New York City", country: "United States", region: "North America", depth: "iconic",
+        lat: 40.71, lon: -74.01, bestMonths: [4,5,6,9,10], theme: "urban",
+        traits: ["culture", "water", "social", "spontaneous", "cool", "comfort"],
+        tagline: "Block-by-block reinvention, pocket parks, and electric late nights.",
+        seasonNote: "Crisp walking weather through Central Park and brownstone lanes.",
+        soundtrack: "Classic jazz, hip-hop soul & indie rock"
+      },
+      {
+        id: "mexico-city", city: "Mexico City", country: "Mexico", region: "North America", depth: "iconic",
+        lat: 19.43, lon: -99.13, bestMonths: [3,4,5,10,11], theme: "warm",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Jacaranda parks, brutalist museums, and world-class corner tacos.",
+        seasonNote: "Bright spring blossoms or dry golden autumn highland days.",
+        soundtrack: "Modern Latin indie & warm vinyl soul"
+      },
+      {
+        id: "buenos-aires", city: "Buenos Aires", country: "Argentina", region: "South America", depth: "iconic",
+        lat: -34.60, lon: -58.38, bestMonths: [3,4,5,9,10,11], theme: "urban",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Grand faded palaces, late-night parrillas, and leafy cafés.",
+        seasonNote: "Mild spring jacarandas and comfortable golden autumn strolls.",
+        soundtrack: "Mellow tango-jazz & Argentine rock"
+      },
+      {
+        id: "rio-de-janeiro", city: "Rio de Janeiro", country: "Brazil", region: "South America", depth: "iconic",
+        lat: -22.91, lon: -43.17, bestMonths: [4,5,6,7,8,9], theme: "warm",
+        traits: ["nature", "water", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Emerald granite peaks dropping straight into golden beach arcs.",
+        seasonNote: "Clear, comfortable winter skies with calmer surf and breezes.",
+        soundtrack: "Bossa nova, samba-soul & sunset beats"
+      },
+      {
+        id: "santiago", city: "Santiago", country: "Chile", region: "South America", depth: "iconic",
+        lat: -33.45, lon: -70.67, bestMonths: [3,4,5,9,10,11], theme: "cool",
+        traits: ["culture", "mountain", "social", "structured", "cool", "comfort"],
+        tagline: "Snow-capped Andes rising right behind vibrant café neighborhoods.",
+        seasonNote: "Clear air after autumn rain reveals sharp towering peaks.",
+        soundtrack: "Chilean indie-pop & acoustic grooves"
+      },
+      {
+        id: "havana", city: "Havana", country: "Cuba", region: "Caribbean", depth: "iconic",
+        lat: 23.11, lon: -82.37, bestMonths: [11,12,1,2,3,4], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Salt-weathered colonnades, brass melodies, and Malecón sunsets.",
+        seasonNote: "Dry, breezy tropical winter months perfect for walking Old Havana.",
+        soundtrack: "Classic Cuban son & warm brass rhythms"
+      },
+      {
+        id: "sydney", city: "Sydney", country: "Australia", region: "Oceania", depth: "iconic",
+        lat: -33.87, lon: 151.21, bestMonths: [1,2,3,4,10,11,12], theme: "warm",
+        traits: ["nature", "water", "social", "structured", "warm", "comfort"],
+        tagline: "Glittering harbor ferries linking sandstone cliffs and surf coves.",
+        seasonNote: "Bright sunlit coastal walks and long warm harbor evenings.",
+        soundtrack: "Breezy Australian indie & surf-chill"
+      },
+      {
+        id: "auckland", city: "Auckland", country: "New Zealand", region: "Oceania", depth: "iconic",
+        lat: -36.85, lon: 174.76, bestMonths: [1,2,3,11,12], theme: "cool",
+        traits: ["nature", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Volcanic harbours studded with green islands and calm ferry rides.",
+        seasonNote: "Warm, dry southern summer days for beaches and island vineyards.",
+        soundtrack: "Clean acoustic folk & indie pop"
+      },
+
+      // --- SECOND CITY ---
+      {
+        id: "kanazawa", city: "Kanazawa", country: "Japan", region: "East Asia", depth: "second",
+        lat: 36.56, lon: 136.66, bestMonths: [3,4,5,10,11], theme: "cool",
+        traits: ["culture", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Samurai lanes, gold-leaf craft, and Kenroku-en garden calm.",
+        seasonNote: "All the refinement of Kyoto at a far calmer daily pace.",
+        soundtrack: "Minimal piano & soft Japanese jazz"
+      },
+      {
+        id: "coimbra", city: "Coimbra", country: "Portugal", region: "Europe", depth: "second",
+        lat: 40.20, lon: -8.41, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Riverfront hills, baroque library stacks, and midnight fado.",
+        seasonNote: "Golden spring and autumn warmth over the Mondego River.",
+        soundtrack: "Stripped-back Portuguese guitar"
+      },
+      {
+        id: "ghent", city: "Ghent", country: "Belgium", region: "Europe", depth: "second",
+        lat: 51.05, lon: 3.72, bestMonths: [4,5,6,7,8,9], theme: "cool",
+        traits: ["culture", "water", "social", "spontaneous", "cool", "comfort"],
+        tagline: "Canal reflections, medieval spires, and student-town energy.",
+        seasonNote: "Long patio days along Graslei with fewer crowds than Bruges.",
+        soundtrack: "Warm funk-soul & European indie"
+      },
+      {
+        id: "kotor", city: "Kotor", country: "Montenegro", region: "Europe", depth: "second",
+        lat: 42.42, lon: 18.77, bestMonths: [5,6,9,10], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Fjord-like Adriatic bay ringed by vertical limestone peaks.",
+        seasonNote: "Mild mountain climbs and glassy morning water in shoulder months.",
+        soundtrack: "Balearic chill & soft acoustic echoes"
+      },
+      {
+        id: "tbilisi", city: "Tbilisi", country: "Georgia", region: "Europe / Caucasus", depth: "second",
+        lat: 41.72, lon: 44.83, bestMonths: [4,5,6,9,10], theme: "desert",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Carved wooden balconies, sulfur baths, and amber wine cellars.",
+        seasonNote: "Grape harvest warmth and bright skies framed by the Caucasus.",
+        soundtrack: "Left-field electronic & dusty vinyl grooves"
+      },
+      {
+        id: "medellin", city: "Medellín", country: "Colombia", region: "South America", depth: "second",
+        lat: 6.24, lon: -75.56, bestMonths: [1,2,3,7,8,12], theme: "warm",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Eternal spring valleys, hillside cable cars, and creative cafes.",
+        seasonNote: "Drier months bring breezy 24°C days across the Aburrá Valley.",
+        soundtrack: "Modern cumbia-chill & Latin indie"
+      },
+      {
+        id: "luang-prabang", city: "Luang Prabang", country: "Laos", region: "Southeast Asia", depth: "second",
+        lat: 19.89, lon: 102.13, bestMonths: [11,12,1,2], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Mekong mist, saffron robes, and French-Indochine veranda calm.",
+        seasonNote: "Dry winter air makes sunrise walks and river trips effortless.",
+        soundtrack: "Slow acoustic guitar & dusk river ambient"
+      },
+      {
+        id: "udaipur", city: "Udaipur", country: "India", region: "South Asia", depth: "second",
+        lat: 24.59, lon: 73.71, bestMonths: [10,11,12,1,2,3], theme: "desert",
+        traits: ["culture", "water", "quiet", "structured", "warm", "frontier"],
+        tagline: "White marble palaces mirrored on calm Aravalli lakes.",
+        seasonNote: "Crisp winter sun transforms rooftop dinners over Lake Pichola.",
+        soundtrack: "Classical sitar & warm ambient drones"
+      },
+      {
+        id: "busan", city: "Busan", country: "South Korea", region: "East Asia", depth: "second",
+        lat: 35.18, lon: 129.08, bestMonths: [4,5,9,10], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Pastel hillside villages meeting lively night fish markets.",
+        seasonNote: "Clear sea breeze and comfortable beachside promenade walks.",
+        soundtrack: "Sunny indie rock & coastal R&B"
+      },
+      {
+        id: "hobart", city: "Hobart", country: "Australia", region: "Oceania", depth: "second",
+        lat: -42.88, lon: 147.33, bestMonths: [1,2,3,11,12], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Wild southern coast paired with radical contemporary art.",
+        seasonNote: "Bright Tasmanian summer ideal for markets, trails, and ferry rides.",
+        soundtrack: "Art-rock & crisp acoustic folk"
+      },
+      {
+        id: "santa-fe", city: "Santa Fe", country: "United States", region: "North America", depth: "second",
+        lat: 35.69, lon: -105.94, bestMonths: [4,5,9,10], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Adobe earth, piñon smoke, and high-desert gallery light.",
+        seasonNote: "Aspen gold in autumn and crisp sunny desert afternoons.",
+        soundtrack: "Desert Americana & lap-steel ambient"
+      },
+      {
+        id: "bologna", city: "Bologna", country: "Italy", region: "Europe", depth: "second",
+        lat: 44.49, lon: 11.34, bestMonths: [4,5,9,10], theme: "warm",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Terracotta porticoes, late aperitivos, and unapologetic pasta.",
+        seasonNote: "Golden light beneath miles of arcades before winter fog rolls in.",
+        soundtrack: "Vintage Italian soul & upbeat jazz"
+      },
+      {
+        id: "salta", city: "Salta", country: "Argentina", region: "South America", depth: "second",
+        lat: -24.78, lon: -65.41, bestMonths: [4,5,6,7,8,9,10], theme: "desert",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Red-rock canyons, high-altitude vineyards, and colonial plazas.",
+        seasonNote: "Dry, luminous days for driving the Andes foothills.",
+        soundtrack: "Warm Argentine folk & nylon guitar"
+      },
+      {
+        id: "muscat", city: "Muscat", country: "Oman", region: "Middle East", depth: "second",
+        lat: 23.59, lon: 58.38, bestMonths: [11,12,1,2,3], theme: "desert",
+        traits: ["nature", "water", "quiet", "structured", "warm", "frontier"],
+        tagline: "Whitewashed harbor mosques flanked by rugged sea cliffs.",
+        seasonNote: "Mild 25°C winter sun ideal for wadis and coastal dhows.",
+        soundtrack: "Soft oud & calm horizon downtempo"
+      },
+      {
+        id: "lyon", city: "Lyon", country: "France", region: "Europe", depth: "second",
+        lat: 45.76, lon: 4.84, bestMonths: [5,6,9,10], theme: "urban",
+        traits: ["culture", "water", "social", "structured", "warm", "comfort"],
+        tagline: "Two rivers, secret silk passages, and effortless bistro rhythm.",
+        seasonNote: "Balmy evenings along the Rhône with classic autumn warmth.",
+        soundtrack: "French touch downtempo & warm swing"
+      },
+      {
+        id: "matsuyama", city: "Matsuyama", country: "Japan", region: "East Asia", depth: "second",
+        lat: 33.84, lon: 132.77, bestMonths: [3,4,5,10,11], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Citrus orchards, historic bathhouses, and slow Seto Sea air.",
+        seasonNote: "Gentle island warmth and unhurried castle-town streets.",
+        soundtrack: "Bright acoustic pop & seaside jazz"
+      },
+      {
+        id: "valletta", city: "Valletta", country: "Malta", region: "Europe", depth: "second",
+        lat: 35.90, lon: 14.51, bestMonths: [3,4,5,10,11], theme: "warm",
+        traits: ["culture", "water", "quiet", "structured", "warm", "comfort"],
+        tagline: "Honey-colored bastions floating over sunlit harbor stone.",
+        seasonNote: "Gentle warmth for ferry hops and open-air stone steps.",
+        soundtrack: "Warm Mediterranean acoustics"
+      },
+
+      {
+        id: "porto", city: "Porto", country: "Portugal", region: "Europe", depth: "second",
+        lat: 41.15, lon: -8.61, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Granite riverbanks, port cellars, and misty Atlantic bridges.",
+        seasonNote: "Golden light over the Douro with breezy terrace afternoons.",
+        soundtrack: "Mellow Portuguese guitar & riverside jazz"
+      },
+      {
+        id: "valencia", city: "Valencia", country: "Spain", region: "Europe", depth: "second",
+        lat: 39.47, lon: -0.38, bestMonths: [3,4,5,9,10,11], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Orange-lined bike parks, futuristic curves, and wide sea breezes.",
+        seasonNote: "Mild sunlit days and relaxed beachside lunches without peak heat.",
+        soundtrack: "Sunny Spanish indie & upbeat coastal pop"
+      },
+      {
+        id: "seville", city: "Seville", country: "Spain", region: "Europe", depth: "second",
+        lat: 37.39, lon: -5.98, bestMonths: [3,4,5,10,11], theme: "desert",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Mudéjar courtyards, bitter-orange scent, and late plaza tapas.",
+        seasonNote: "Spring blossom and crisp autumn evenings replace summer heat.",
+        soundtrack: "Acoustic flamenco-jazz & warm dusk grooves"
+      },
+      {
+        id: "san-sebastian", city: "San Sebastián", country: "Spain", region: "Europe", depth: "second",
+        lat: 43.32, lon: -1.98, bestMonths: [5,6,7,8,9,10], theme: "cool",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Crescent surf bay backed by green hills and pintxos bars.",
+        seasonNote: "Warm Atlantic swimming and long evening walks along La Concha.",
+        soundtrack: "Breezy Basque indie & sunset vinyl"
+      },
+      {
+        id: "krakow", city: "Kraków", country: "Poland", region: "Europe", depth: "second",
+        lat: 50.06, lon: 19.94, bestMonths: [4,5,6,9,10], theme: "urban",
+        traits: ["culture", "water", "social", "structured", "cool", "comfort"],
+        tagline: "Candlelit cellar jazz, brick spires, and lively Jewish Quarter cafes.",
+        seasonNote: "Crisp park strolls and warm golden skies around the Vistula.",
+        soundtrack: "Classic European jazz & mellow piano"
+      },
+      {
+        id: "gdansk", city: "Gdańsk", country: "Poland", region: "Europe", depth: "second",
+        lat: 54.35, lon: 18.65, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["culture", "water", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Pastel Baltic gables, amber alleys, and slow harbor promenades.",
+        seasonNote: "Long, mild Baltic summer days ideal for ferry rides to Sopot.",
+        soundtrack: "Soft indie folk & coastal synth"
+      },
+      {
+        id: "ljubljana", city: "Ljubljana", country: "Slovenia", region: "Europe", depth: "second",
+        lat: 46.05, lon: 14.51, bestMonths: [4,5,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Emerald river bridges, car-free lanes, and alpine day-trip ease.",
+        seasonNote: "Relaxed riverside café culture framed by clear Julian Alps air.",
+        soundtrack: "Light acoustic indie & café downtempo"
+      },
+      {
+        id: "salzburg", city: "Salzburg", country: "Austria", region: "Europe", depth: "second",
+        lat: 47.80, lon: 13.05, bestMonths: [5,6,7,8,9,12], theme: "cool",
+        traits: ["culture", "mountain", "quiet", "structured", "cool", "comfort"],
+        tagline: "Baroque domes tucked right beneath dramatic limestone peaks.",
+        seasonNote: "Alpine greenery in summer or glowing festive winter streets.",
+        soundtrack: "Chamber strings & crisp alpine piano"
+      },
+      {
+        id: "bordeaux", city: "Bordeaux", country: "France", region: "Europe", depth: "second",
+        lat: 44.84, lon: -0.58, bestMonths: [5,6,9,10], theme: "urban",
+        traits: ["culture", "water", "social", "structured", "warm", "comfort"],
+        tagline: "Honey-stone river quays, tram-lined boulevards, and wine bars.",
+        seasonNote: "Warm harvest light across the Garonne and surrounding vineyards.",
+        soundtrack: "French indie-pop & smooth lounge jazz"
+      },
+      {
+        id: "strasbourg", city: "Strasbourg", country: "France", region: "Europe", depth: "second",
+        lat: 48.57, lon: 7.75, bestMonths: [4,5,6,9,10,12], theme: "cool",
+        traits: ["culture", "water", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Half-timbered canals blending French cafés and German charm.",
+        seasonNote: "Flower-draped canals in spring or glowing December markets.",
+        soundtrack: "Warm acoustic chanson & light brass"
+      },
+      {
+        id: "bergamo", city: "Bergamo", country: "Italy", region: "Europe", depth: "second",
+        lat: 45.70, lon: 9.68, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Hilltop Venetian walls perched quietly above Lombard plains.",
+        seasonNote: "Clear foothills air for funicular rides and evening aperitivos.",
+        soundtrack: "Classic Italian acoustic & soft jazz"
+      },
+      {
+        id: "turin", city: "Turin", country: "Italy", region: "Europe", depth: "second",
+        lat: 45.07, lon: 7.69, bestMonths: [4,5,9,10,11], theme: "urban",
+        traits: ["culture", "mountain", "quiet", "structured", "cool", "comfort"],
+        tagline: "Grand arcades, velvet espresso houses, and snowy Alps backdrops.",
+        seasonNote: "Refined autumn light and truffle-season dining without crowds.",
+        soundtrack: "Smooth vintage Italian grooves"
+      },
+      {
+        id: "verona", city: "Verona", country: "Italy", region: "Europe", depth: "second",
+        lat: 45.44, lon: 10.99, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Rose-marble bridges curving around a sunlit Roman river bend.",
+        seasonNote: "Mild terrace evenings and easy hops over to Lake Garda.",
+        soundtrack: "Soft strings & golden-hour guitar"
+      },
+      {
+        id: "gothenburg", city: "Gothenburg", country: "Sweden", region: "Europe", depth: "second",
+        lat: 57.71, lon: 11.97, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Granite archipelago ferries, wooden cafés, and sea-salt air.",
+        seasonNote: "Bright Nordic summer days stretching late along the canals.",
+        soundtrack: "Clean Scandinavian indie-pop"
+      },
+      {
+        id: "bergen", city: "Bergen", country: "Norway", region: "Europe", depth: "second",
+        lat: 60.39, lon: 5.32, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Colorful wharf houses tucked between misty mountains and fjords.",
+        seasonNote: "Long summer light opens fjord cruises and ridge walks.",
+        soundtrack: "Nordic ambient folk & acoustic rain"
+      },
+      {
+        id: "thessaloniki", city: "Thessaloniki", country: "Greece", region: "Europe", depth: "second",
+        lat: 40.64, lon: 22.94, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Byzantine walls, breezy seafront steps, and late-night tavernas.",
+        seasonNote: "Warm Aegean twilight and energetic coffee-bar culture.",
+        soundtrack: "Modern Greek chill & bouzouki-jazz"
+      },
+      {
+        id: "basel", city: "Basel", country: "Switzerland", region: "Europe", depth: "second",
+        lat: 47.56, lon: 7.59, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["culture", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "World-class art museums floating beside the swimmable Rhine.",
+        seasonNote: "Warm afternoons watching locals drift downriver with dry bags.",
+        soundtrack: "Minimalist jazz & crisp gallery ambient"
+      },
+      {
+        id: "fukuoka", city: "Fukuoka", country: "Japan", region: "East Asia", depth: "second",
+        lat: 33.59, lon: 130.40, bestMonths: [3,4,5,10,11], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Easygoing coastal rhythm, riverside yatai stalls, and parks.",
+        seasonNote: "Mild spring blossoms or crisp autumn nights along the bay.",
+        soundtrack: "Warm Japanese city-pop & lo-fi"
+      },
+      {
+        id: "sapporo", city: "Sapporo", country: "Japan", region: "East Asia", depth: "second",
+        lat: 43.06, lon: 141.35, bestMonths: [1,2,6,7,8,9,10], theme: "cool",
+        traits: ["nature", "mountain", "social", "structured", "cool", "comfort"],
+        tagline: "Wide boulevards framed by northern peaks, snow, and ramen.",
+        seasonNote: "Escape summer heat in cool green air or lean into powder winter.",
+        soundtrack: "Crisp acoustic jazz & soft electronic"
+      },
+      {
+        id: "kobe", city: "Kobe", country: "Japan", region: "East Asia", depth: "second",
+        lat: 34.69, lon: 135.20, bestMonths: [3,4,5,10,11], theme: "urban",
+        traits: ["culture", "water", "quiet", "structured", "warm", "comfort"],
+        tagline: "Harbor lights tucked between Mount Rokko and old bakeries.",
+        seasonNote: "Clear evening mountain views and gentle sea-breeze walks.",
+        soundtrack: "Smooth harbor jazz & soft piano"
+      },
+      {
+        id: "tainan", city: "Tainan", country: "Taiwan", region: "East Asia", depth: "second",
+        lat: 22.99, lon: 120.21, bestMonths: [10,11,12,1,2,3], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Red-brick temples, sleepy alleyway cafés, and street-food pride.",
+        seasonNote: "Pleasant, dry winter warmth ideal for strolling historic lanes.",
+        soundtrack: "Mellow Taiwanese indie & tape lo-fi"
+      },
+      {
+        id: "taichung", city: "Taichung", country: "Taiwan", region: "East Asia", depth: "second",
+        lat: 24.15, lon: 120.67, bestMonths: [10,11,12,1,2,3,4], theme: "urban",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Sunny design districts, night markets, and nearby mountain trails.",
+        seasonNote: "Dry, mild skies make city parks and café-hopping effortless.",
+        soundtrack: "Sunny indie-pop & acoustic chill"
+      },
+      {
+        id: "gyeongju", city: "Gyeongju", country: "South Korea", region: "East Asia", depth: "second",
+        lat: 35.86, lon: 129.22, bestMonths: [3,4,5,9,10,11], theme: "cool",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Ancient grassy burial mounds, hanok cafés, and lotus ponds.",
+        seasonNote: "Soft cherry blossoms in spring and glowing golden autumn fields.",
+        soundtrack: "Quiet acoustic guitar & calm ambient"
+      },
+      {
+        id: "penang", city: "George Town (Penang)", country: "Malaysia", region: "Southeast Asia", depth: "second",
+        lat: 5.41, lon: 100.33, bestMonths: [12,1,2,3,6,7], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Shuttered shophouses, heritage murals, and unbeatable hawker lanes.",
+        seasonNote: "Drier tropical months for evening street walks and sea breezes.",
+        soundtrack: "Warm retro soul & tropical downtempo"
+      },
+      {
+        id: "hoi-an", city: "Hoi An", country: "Vietnam", region: "Southeast Asia", depth: "second",
+        lat: 15.88, lon: 108.33, bestMonths: [2,3,4,5,6], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Ochre merchant houses, silk lanterns, and bike rides past paddies.",
+        seasonNote: "Bright, dry sunshine along the river and nearby An Bang beach.",
+        soundtrack: "Gentle acoustic guitar & evening breeze"
+      },
+      {
+        id: "da-lat", city: "Da Lat", country: "Vietnam", region: "Southeast Asia", depth: "second",
+        lat: 11.94, lon: 108.44, bestMonths: [11,12,1,2,3], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Pine-scented highlands, misty coffee hills, and cool sweater air.",
+        seasonNote: "Clear, dry winter sunshine with crisp alpine-style mornings.",
+        soundtrack: "Warm lo-fi folk & acoustic coffeehouse"
+      },
+      {
+        id: "yogyakarta", city: "Yogyakarta", country: "Indonesia", region: "Southeast Asia", depth: "second",
+        lat: -7.80, lon: 110.36, bestMonths: [5,6,7,8,9], theme: "desert",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Batik studios, volcanic silhouettes, and sunrise temple plains.",
+        seasonNote: "Dry season unlocks crisp misty dawns over Borobudur and Prambanan.",
+        soundtrack: "Gamelan textures & modern indie grooves"
+      },
+      {
+        id: "cebu", city: "Cebu", country: "Philippines", region: "Southeast Asia", depth: "second",
+        lat: 10.32, lon: 123.89, bestMonths: [1,2,3,4,5], theme: "warm",
+        traits: ["nature", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Easy island hub pairing coral reefs with misty highland ridges.",
+        seasonNote: "Calm dry-season seas for island hops and sunset coastal drives.",
+        soundtrack: "Upbeat island indie & acoustic pop"
+      },
+      {
+        id: "kochi", city: "Kochi", country: "India", region: "South Asia", depth: "second",
+        lat: 9.93, lon: 76.27, bestMonths: [11,12,1,2,3], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Chinese fishing nets, spice warehouses, and contemporary art cafés.",
+        seasonNote: "Pleasant coastal winter breezes with vibrant biennial arts energy.",
+        soundtrack: "Warm acoustic fusion & sea-breeze chill"
+      },
+      {
+        id: "jaipur", city: "Jaipur", country: "India", region: "South Asia", depth: "second",
+        lat: 26.91, lon: 75.79, bestMonths: [10,11,12,1,2,3], theme: "desert",
+        traits: ["culture", "mountain", "social", "structured", "warm", "frontier"],
+        tagline: "Rose-terracotta facades, hilltop forts, and block-print workshops.",
+        seasonNote: "Crisp desert winter sun ideal for stepwells and courtyard cafés.",
+        soundtrack: "Modern tabla grooves & warm sitar"
+      },
+      {
+        id: "pokhara", city: "Pokhara", country: "Nepal", region: "South Asia", depth: "second",
+        lat: 28.21, lon: 83.99, bestMonths: [10,11,12,3,4], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Calm Himalayan lake reflecting snow-white Annapurna peaks.",
+        seasonNote: "Clear post-monsoon skies give razor-sharp mountain sunrises.",
+        soundtrack: "Acoustic mountain folk & ambient calm"
+      },
+      {
+        id: "izmir", city: "İzmir", country: "Turkey", region: "Europe / Middle East", depth: "second",
+        lat: 38.42, lon: 27.14, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Relaxed Aegean bayfront, bazaar alleys, and coastal village hops.",
+        seasonNote: "Sunlit seaside promenades with gentler warmth than mid-summer.",
+        soundtrack: "Aegean indie & sunny acoustic grooves"
+      },
+      {
+        id: "batumi", city: "Batumi", country: "Georgia", region: "Europe / Caucasus", depth: "second",
+        lat: 41.62, lon: 41.64, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Subtropical botanical cliffs meeting quirky Black Sea skyline energy.",
+        seasonNote: "Lush green gardens and warm twilight strolls by the pebbles.",
+        soundtrack: "Warm seaside synth & indie grooves"
+      },
+      {
+        id: "yerevan", city: "Yerevan", country: "Armenia", region: "Europe / Caucasus", depth: "second",
+        lat: 40.18, lon: 44.51, bestMonths: [4,5,6,9,10], theme: "desert",
+        traits: ["culture", "mountain", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Pink volcanic-stone avenues facing snow-dusted Mount Ararat.",
+        seasonNote: "Bright golden autumn light and bustling wine-bar courtyards.",
+        soundtrack: "Warm duduk jazz & relaxed alt-folk"
+      },
+      {
+        id: "quebec-city", city: "Québec City", country: "Canada", region: "North America", depth: "second",
+        lat: 46.81, lon: -71.21, bestMonths: [5,6,7,8,9,10,12], theme: "cool",
+        traits: ["culture", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Cobblestone ramparts perched dramatically over the St. Lawrence.",
+        seasonNote: "Brilliant autumn maples or cozy snow-dusted winter streets.",
+        soundtrack: "French-Canadian folk & warm acoustic"
+      },
+      {
+        id: "victoria", city: "Victoria", country: "Canada", region: "North America", depth: "second",
+        lat: 48.43, lon: -123.37, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "structured", "cool", "comfort"],
+        tagline: "Flower-hung harbor, cedar coves, and unhurried island pace.",
+        seasonNote: "Mildest dry summer weather in Canada with long bay sunsets.",
+        soundtrack: "Breezy coastal folk & soft indie"
+      },
+      {
+        id: "portland", city: "Portland", country: "United States", region: "North America", depth: "second",
+        lat: 45.52, lon: -122.68, bestMonths: [6,7,8,9], theme: "cool",
+        traits: ["nature", "mountain", "social", "spontaneous", "cool", "comfort"],
+        tagline: "Roasteries, mossy forest parks, bookshops, and nearby gorges.",
+        seasonNote: "Dry, crisp Pacific Northwest summer with endless patio light.",
+        soundtrack: "Pacific Northwest indie & vinyl lo-fi"
+      },
+      {
+        id: "savannah", city: "Savannah", country: "United States", region: "North America", depth: "second",
+        lat: 32.08, lon: -81.09, bestMonths: [3,4,5,10,11], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Spanish-moss squares, brick lanes, and soft southern dusk air.",
+        seasonNote: "Pleasant spring blooms and mild golden autumn evenings.",
+        soundtrack: "Warm southern soul & acoustic blues"
+      },
+      {
+        id: "san-miguel", city: "San Miguel de Allende", country: "Mexico", region: "North America", depth: "second",
+        lat: 20.91, lon: -100.74, bestMonths: [10,11,12,1,2,3,4], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Terracotta rooftops, artist courtyards, and crisp highland light.",
+        seasonNote: "Sunny, dry days and cozy sweater evenings around the jardín.",
+        soundtrack: "Warm guitar boleros & acoustic indie"
+      },
+      {
+        id: "merida", city: "Mérida", country: "Mexico", region: "North America", depth: "second",
+        lat: 20.97, lon: -89.59, bestMonths: [11,12,1,2,3], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Pastel Yucatán mansions, cenote swims, and nightly plaza music.",
+        seasonNote: "Comfortable dry winter warmth away from coastal resort noise.",
+        soundtrack: "Tropical acoustic & relaxed Latin jazz"
+      },
+      {
+        id: "valparaiso", city: "Valparaíso", country: "Chile", region: "South America", depth: "second",
+        lat: -33.05, lon: -71.62, bestMonths: [1,2,3,10,11,12], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Painted cliffside funiculars spilling straight into a Pacific port.",
+        seasonNote: "Bright coastal summer days and crisp ocean breeze.",
+        soundtrack: "Chilean indie rock & vintage jazz"
+      },
+      {
+        id: "mendoza", city: "Mendoza", country: "Argentina", region: "South America", depth: "second",
+        lat: -32.89, lon: -68.84, bestMonths: [3,4,5,9,10,11], theme: "desert",
+        traits: ["nature", "mountain", "quiet", "structured", "warm", "comfort"],
+        tagline: "Tree-lined avenues leading straight to sunlit Andes vineyards.",
+        seasonNote: "Golden autumn harvest foliage with clear mountain horizons.",
+        soundtrack: "Warm acoustic guitar & afternoon jazz"
+      },
+      {
+        id: "bariloche", city: "Bariloche", country: "Argentina", region: "South America", depth: "second",
+        lat: -41.13, lon: -71.31, bestMonths: [1,2,3,7,8,12], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Sapphire Patagonian lakes ringed by timber lodges and peaks.",
+        seasonNote: "Crisp trail days in summer or snowy alpine charm in July–August.",
+        soundtrack: "Expansive indie folk & cabin acoustic"
+      },
+      {
+        id: "arequipa", city: "Arequipa", country: "Peru", region: "South America", depth: "second",
+        lat: -16.41, lon: -71.54, bestMonths: [4,5,6,7,8,9,10], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "structured", "warm", "frontier"],
+        tagline: "White volcanic-stone cloisters under towering El Misti volcano.",
+        seasonNote: "Nearly year-round dry sunshine and luminous Andean clarity.",
+        soundtrack: "Andean acoustic & calm ambient folk"
+      },
+      {
+        id: "cuenca", city: "Cuenca", country: "Ecuador", region: "South America", depth: "second",
+        lat: -2.90, lon: -79.00, bestMonths: [6,7,8,9,10,11], theme: "cool",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Blue-domed cathedrals, rushing rivers, and easy Andean calm.",
+        seasonNote: "Cool, clear dry months ideal for colonial walks and Cajas lakes.",
+        soundtrack: "Gentle Latin folk & nylon guitar"
+      },
+      {
+        id: "chefchaouen", city: "Chefchaouen", country: "Morocco", region: "Africa", depth: "second",
+        lat: 35.17, lon: -5.27, bestMonths: [3,4,5,9,10,11], theme: "cool",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Powder-blue mountain medina cradled inside the green Rif peaks.",
+        seasonNote: "Pleasant walking temperatures with soft morning valley mist.",
+        soundtrack: "Soft North African acoustic & ambient"
+      },
+      {
+        id: "essaouira", city: "Essaouira", country: "Morocco", region: "Africa", depth: "second",
+        lat: 31.51, lon: -9.76, bestMonths: [4,5,6,9,10,11], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Wind-swept Atlantic ramparts, blue boats, and slow art lanes.",
+        seasonNote: "Refreshing ocean trade winds keep coastal days breezy and mild.",
+        soundtrack: "Gnawa chill & breezy guitar"
+      },
+      {
+        id: "stellenbosch", city: "Stellenbosch", country: "South Africa", region: "Africa", depth: "second",
+        lat: -33.93, lon: 18.86, bestMonths: [1,2,3,4,10,11,12], theme: "warm",
+        traits: ["nature", "mountain", "quiet", "structured", "warm", "comfort"],
+        tagline: "Oak-lined university lanes encircled by golden valley peaks.",
+        seasonNote: "Warm harvest season with long sunlit vineyard afternoons.",
+        soundtrack: "Warm acoustic soul & chill jazz"
+      },
+      {
+        id: "zanzibar", city: "Stone Town (Zanzibar)", country: "Tanzania", region: "Africa", depth: "second",
+        lat: -6.16, lon: 39.19, bestMonths: [6,7,8,9,10,12,1,2], theme: "warm",
+        traits: ["culture", "water", "social", "spontaneous", "warm", "frontier"],
+        tagline: "Carved coral doors, spice rooftops, and turquoise dhow horizons.",
+        seasonNote: "Dry monsoon windows bring calm seas and warm Indian Ocean breeze.",
+        soundtrack: "Coastal afro-chill & acoustic grooves"
+      },
+      {
+        id: "adelaide", city: "Adelaide", country: "Australia", region: "Oceania", depth: "second",
+        lat: -34.93, lon: 138.60, bestMonths: [2,3,4,10,11], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Park-ringed food markets, sunset beaches, and rolling wine hills.",
+        seasonNote: "Sunny festival autumn without the peak heat of mid-summer.",
+        soundtrack: "Relaxed Australian indie & acoustic"
+      },
+      {
+        id: "byron-bay", city: "Byron Bay", country: "Australia", region: "Oceania", depth: "second",
+        lat: -28.64, lon: 153.60, bestMonths: [3,4,5,9,10,11], theme: "warm",
+        traits: ["nature", "water", "social", "spontaneous", "warm", "comfort"],
+        tagline: "Headland lighthouses, calm surf breaks, and barefoot café mornings.",
+        seasonNote: "Crisp clear water and mellow shoulder-season coastal warmth.",
+        soundtrack: "Surf-folk & sunlit indie"
+      },
+      {
+        id: "nelson", city: "Nelson", country: "New Zealand", region: "Oceania", depth: "second",
+        lat: -41.27, lon: 173.28, bestMonths: [1,2,3,11,12], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Sunny coastal craft town right beside Abel Tasman golden bays.",
+        seasonNote: "Bright, dry summer stretches perfect for kayaking and coastal tracks.",
+        soundtrack: "Easy acoustic folk & bright indie"
+      },
+
+      {
+        id: "sighisoara", city: "Sighișoara", country: "Romania", region: "Europe", depth: "radar",
+        lat: 46.22, lon: 24.79, bestMonths: [5,6,7,8,9,10], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Pastel medieval citadel perched above rolling Transylvanian hills.",
+        seasonNote: "Quiet cobblestone evenings framed by crisp Carpathian air.",
+        soundtrack: "Acoustic Eastern European folk & strings"
+      },
+      {
+        id: "mostar", city: "Mostar", country: "Bosnia & Herzegovina", region: "Europe", depth: "radar",
+        lat: 43.34, lon: 17.81, bestMonths: [4,5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Arched stone bridge spanning glacial-green Neretva canyon water.",
+        seasonNote: "Pleasant warmth across the stone bazaar without peak summer glare.",
+        soundtrack: "Warm Balkan acoustic & riverside chill"
+      },
+      {
+        id: "svolvaer", city: "Svolvær (Lofoten)", country: "Norway", region: "Europe", depth: "radar",
+        lat: 68.23, lon: 14.57, bestMonths: [2,3,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Red fishing cabins tucked under jagged Arctic peaks over dark fjords.",
+        seasonNote: "Midnight sun hikes in summer or crisp aurora skies in late winter.",
+        soundtrack: "Atmospheric Nordic ambient & post-rock"
+      },
+      {
+        id: "rovinj", city: "Rovinj", country: "Croatia", region: "Europe", depth: "second",
+        lat: 45.08, lon: 13.64, bestMonths: [5,6,9,10], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Venetian bell tower rising out of warm ochre Adriatic alleys.",
+        seasonNote: "Golden late-summer swims and relaxed harbor sunsets.",
+        soundtrack: "Sunlit Mediterranean guitar"
+      },
+      {
+        id: "colmar", city: "Colmar", country: "France", region: "Europe", depth: "second",
+        lat: 48.08, lon: 7.36, bestMonths: [4,5,6,9,10,12], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Flower-boxed Alsatian canals ringed by sunlit vineyard slopes.",
+        seasonNote: "Calm morning reflections in spring or storybook winter glow.",
+        soundtrack: "Light French acoustic & warm piano"
+      },
+      {
+        id: "ohrid", city: "Ohrid", country: "North Macedonia", region: "Europe", depth: "radar",
+        lat: 41.12, lon: 20.80, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Ancient cliffside churches hovering above Europe's oldest deep lake.",
+        seasonNote: "Warm, glassy lake swims and peaceful dusk boardwalks.",
+        soundtrack: "Calm acoustic strings & lake ambient"
+      },
+      {
+        id: "almaty", city: "Almaty", country: "Kazakhstan", region: "Central Asia", depth: "radar",
+        lat: 43.24, lon: 76.89, bestMonths: [5,6,7,8,9,10], theme: "cool",
+        traits: ["nature", "mountain", "social", "spontaneous", "cool", "frontier"],
+        tagline: "Leafy cafés and Soviet mosaics shadowed by 4,000-meter peaks.",
+        seasonNote: "Crisp high-altitude lake days and golden autumn apple orchards.",
+        soundtrack: "Central Asian indie & warm downtempo"
+      },
+      {
+        id: "karakol", city: "Karakol", country: "Kyrgyzstan", region: "Central Asia", depth: "radar",
+        lat: 42.49, lon: 78.39, bestMonths: [6,7,8,9], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Basecamp town for alpine yurt valleys and turquoise Tian Shan passes.",
+        seasonNote: "Short, luminous summer unlocks wildflower ridges and mountain lakes.",
+        soundtrack: "Raw steppe folk & crisp acoustic guitar"
+      },
+      {
+        id: "bukhara", city: "Bukhara", country: "Uzbekistan", region: "Central Asia", depth: "radar",
+        lat: 39.77, lon: 64.42, bestMonths: [4,5,9,10], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Sand-colored domes, trading vaults, and shaded mulberry ponds.",
+        seasonNote: "Comfortable dry Silk Road days and calm lantern-lit evenings.",
+        soundtrack: "Hypnotic modal strings & twilight percussion"
+      },
+      {
+        id: "wadi-musa", city: "Wadi Musa (Petra)", country: "Jordan", region: "Middle East", depth: "radar",
+        lat: 30.32, lon: 35.48, bestMonths: [3,4,5,10,11], theme: "desert",
+        traits: ["nature", "mountain", "quiet", "structured", "warm", "frontier"],
+        tagline: "Rose-sandstone canyons leading to carved ancient facades.",
+        seasonNote: "Mild walking temperatures across vast sunlit rock corridors.",
+        soundtrack: "Desert ambient & cinematic oud"
+      },
+      {
+        id: "kazbegi", city: "Stepantsminda (Kazbegi)", country: "Georgia", region: "Caucasus", depth: "radar",
+        lat: 42.66, lon: 44.64, bestMonths: [5,6,7,8,9,10], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Lone hilltop church framed by glaciers in the High Caucasus.",
+        seasonNote: "Clear alpine mornings reveal sweeping cloud-cut valleys.",
+        soundtrack: "Minimal piano & mountain wind folk"
+      },
+      {
+        id: "leh", city: "Leh (Ladakh)", country: "India", region: "South Asia", depth: "radar",
+        lat: 34.15, lon: 77.58, bestMonths: [6,7,8,9], theme: "desert",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Whitewashed monasteries floating in crisp trans-Himalayan desert air.",
+        seasonNote: "High mountain passes open under vast cobalt summer skies.",
+        soundtrack: "Tibetan ambient drones & quiet strings"
+      },
+      {
+        id: "hampi", city: "Hampi", country: "India", region: "South Asia", depth: "radar",
+        lat: 15.34, lon: 76.46, bestMonths: [11,12,1,2], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Surreal boulder horizons dotted with ruined stone temple towers.",
+        seasonNote: "Dry winter sun paints the emerald paddy valleys bright gold.",
+        soundtrack: "Slow acoustic sitar & sunset chill"
+      },
+      {
+        id: "bagan", city: "Bagan", country: "Myanmar", region: "Southeast Asia", depth: "radar",
+        lat: 21.17, lon: 94.86, bestMonths: [11,12,1,2], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "structured", "warm", "frontier"],
+        tagline: "Thousands of brick stupas rising through glowing dawn mist.",
+        seasonNote: "Cool, dry mornings ideal for e-bike wandering across quiet plains.",
+        soundtrack: "Meditative acoustic & soft dusk ambient"
+      },
+      {
+        id: "kampot", city: "Kampot", country: "Cambodia", region: "Southeast Asia", depth: "radar",
+        lat: 10.61, lon: 104.18, bestMonths: [11,12,1,2,3], theme: "warm",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Sleepy pepper-farm river town framed by misty Bokor cliffs.",
+        seasonNote: "Dry, breezy evenings with calm wooden river docks.",
+        soundtrack: "Slow dub-chill & acoustic guitar"
+      },
+      {
+        id: "naoshima", city: "Naoshima", country: "Japan", region: "East Asia", depth: "second",
+        lat: 34.46, lon: 133.99, bestMonths: [4,5,9,10,11], theme: "cool",
+        traits: ["culture", "water", "quiet", "structured", "warm", "comfort"],
+        tagline: "Concrete art museums and seaside sculptures across a quiet island.",
+        seasonNote: "Mild ferry rides and calm coastal biking between galleries.",
+        soundtrack: "Minimalist piano & ocean ambient"
+      },
+      {
+        id: "el-chalten", city: "El Chaltén", country: "Argentina", region: "South America", depth: "radar",
+        lat: -49.33, lon: -72.89, bestMonths: [1,2,3,11,12], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Tiny wooden trailhead village straight below Fitz Roy's spires.",
+        seasonNote: "Peak Patagonian summer brings dramatic alpenglow and long days.",
+        soundtrack: "Wide-open folk & crisp acoustic"
+      },
+      {
+        id: "san-pedro-atacama", city: "San Pedro de Atacama", country: "Chile", region: "South America", depth: "radar",
+        lat: -22.91, lon: -68.20, bestMonths: [3,4,5,9,10,11], theme: "desert",
+        traits: ["nature", "mountain", "quiet", "structured", "warm", "frontier"],
+        tagline: "Salt flats, lunar valleys, and the clearest night skies on Earth.",
+        seasonNote: "Dry, crisp desert days with unforgettable Milky Way clarity.",
+        soundtrack: "Spacious desert ambient & synth"
+      },
+      {
+        id: "antigua", city: "Antigua Guatemala", country: "Guatemala", region: "Central America", depth: "radar",
+        lat: 14.56, lon: -90.73, bestMonths: [11,12,1,2,3,4], theme: "warm",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Cobblestone ruin courtyards shadowed by brooding twin volcanoes.",
+        seasonNote: "Dry spring-like days and crisp café evenings under clear peaks.",
+        soundtrack: "Acoustic marimba-chill & Latin folk"
+      },
+      {
+        id: "todos-santos", city: "Todos Santos", country: "Mexico", region: "North America", depth: "radar",
+        lat: 23.45, lon: -110.22, bestMonths: [11,12,1,2,3,4], theme: "desert",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Palm-oasis art town where Baja desert meets roaring Pacific surf.",
+        seasonNote: "Sunny, dry winter breeze with whale spouts right off the shore.",
+        soundtrack: "Desert surf-rock & barefoot acoustic"
+      },
+      {
+        id: "lamu", city: "Lamu", country: "Kenya", region: "Africa", depth: "radar",
+        lat: -2.27, lon: 40.90, bestMonths: [1,2,3,7,8,9,12], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Car-free coral-stone lanes, wooden dhows, and timeless Swahili breeze.",
+        seasonNote: "Dry coastal trade winds keep days luminous and slow.",
+        soundtrack: "Warm Swahili acoustic & dusk ocean"
+      },
+      {
+        id: "morondava", city: "Morondava", country: "Madagascar", region: "Africa", depth: "radar",
+        lat: -20.28, lon: 44.32, bestMonths: [5,6,7,8,9,10], theme: "desert",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Giant baobab silhouettes glowing orange over calm red-earth tracks.",
+        seasonNote: "Dry winter months give crisp dusty sunsets and calm coastal air.",
+        soundtrack: "Warm island acoustic & soft percussion"
+      },
+      {
+        id: "dakhla", city: "Dakhla", country: "Morocco", region: "Africa", depth: "radar",
+        lat: 23.68, lon: -15.96, bestMonths: [1,2,3,4,5,10,11,12], theme: "desert",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Sahara dunes curving around a turquoise wind-swept Atlantic lagoon.",
+        seasonNote: "Endless sunny skies cooled steadily by smooth ocean breezes.",
+        soundtrack: "Desert chill & breezy synth downtempo"
+      },
+      {
+        id: "maun", city: "Maun (Okavango)", country: "Botswana", region: "Africa", depth: "radar",
+        lat: -19.99, lon: 23.42, bestMonths: [5,6,7,8,9,10], theme: "desert",
+        traits: ["nature", "water", "quiet", "structured", "warm", "frontier"],
+        tagline: "Dusty gateway to silent wooden mokoro canoes across delta reeds.",
+        seasonNote: "Dry winter flooding brings wildlife into clear mirrored channels.",
+        soundtrack: "Warm acoustic rhythms & twilight ambient"
+      },
+
+      // --- OFF THE RADAR ---
+      {
+        id: "ilulissat", city: "Ilulissat", country: "Greenland", region: "Arctic", depth: "radar",
+        lat: 69.22, lon: -51.10, bestMonths: [2,3,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Colossal icebergs drifting quietly past brightly painted wooden huts.",
+        seasonNote: "Midnight sun disk-bay kayaking in summer or crisp northern lights in early spring.",
+        soundtrack: "Glacial ambient & hushed Nordic strings"
+      },
+      {
+        id: "chachapoyas", city: "Chachapoyas", country: "Peru", region: "South America", depth: "radar",
+        lat: -6.23, lon: -77.87, bestMonths: [5,6,7,8,9,10], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Cloud-forest fortresses and towering waterfalls far off the Inca Trail.",
+        seasonNote: "Drier Andean winter clears mist off Kuélap walls and Gocta Falls.",
+        soundtrack: "Mist-soft acoustic flute & folk guitar"
+      },
+      {
+        id: "mompox", city: "Mompox", country: "Colombia", region: "South America", depth: "radar",
+        lat: 9.24, lon: -74.43, bestMonths: [12,1,2,3], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Time-paused colonial island town along the slow Magdalena River.",
+        seasonNote: "Dry, golden river breezes with filigree silver workshops and quiet dusk plazas.",
+        soundtrack: "Slow river cumbia & warm nylon guitar"
+      },
+      {
+        id: "sao-tome", city: "São Tomé", country: "São Tomé & Príncipe", region: "Africa", depth: "radar",
+        lat: 0.34, lon: 6.73, bestMonths: [6,7,8,9,1,2], theme: "warm",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Volcanic spires, wild cocoa plantations, and empty equatorial bays.",
+        seasonNote: "Gravanã dry season brings gentle ocean breezes and clear rainforest peaks.",
+        soundtrack: "Island acoustic & warm lusophone grooves"
+      },
+      {
+        id: "khiva", city: "Khiva", country: "Uzbekistan", region: "Central Asia", depth: "radar",
+        lat: 41.38, lon: 60.36, bestMonths: [4,5,9,10], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Turquoise minarets rising out of mud-brick Silk Road silence.",
+        seasonNote: "Crisp desert mornings before the fortress walls warm up.",
+        soundtrack: "Hypnotic Silk Road strings & dusk ambient"
+      },
+      {
+        id: "torshavn", city: "Tórshavn", country: "Faroe Islands", region: "Europe", depth: "radar",
+        lat: 62.01, lon: -6.77, bestMonths: [6,7,8], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Grass-roofed harbors perched at the edge of the North Atlantic.",
+        seasonNote: "Bright sub-arctic summer days for cliff walks and mist-filled valleys.",
+        soundtrack: "Atmospheric Nordic folk & ocean drones"
+      },
+      {
+        id: "barichara", city: "Barichara", country: "Colombia", region: "South America", depth: "radar",
+        lat: 6.64, lon: -73.22, bestMonths: [1,2,3,7,8,12], theme: "warm",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Cobblestone silence overlooking the vast Suárez canyon.",
+        seasonNote: "Dry, golden afternoons ideal for stone trails and slow craft workshops.",
+        soundtrack: "Quiet nylon guitar & canyon breeze"
+      },
+      {
+        id: "mestia", city: "Mestia", country: "Georgia", region: "Caucasus", depth: "radar",
+        lat: 43.04, lon: 42.73, bestMonths: [6,7,8,9], theme: "cool",
+        traits: ["nature", "mountain", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Medieval stone towers beneath glaciers in High Svaneti.",
+        seasonNote: "Short alpine summer opens wildflower passes between mountain villages.",
+        soundtrack: "Raw acoustic folk & polyphonic echoes"
+      },
+      {
+        id: "labuan-bajo", city: "Labuan Bajo (Flores)", country: "Indonesia", region: "Southeast Asia", depth: "radar",
+        lat: -8.49, lon: 119.89, bestMonths: [4,5,6,7,8,9,10], theme: "warm",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Volcanic savannas and electric-blue reefs beyond Bali's orbit.",
+        seasonNote: "Dry season brings mirror-calm crossings and golden island ridges.",
+        soundtrack: "Tropical surf ambient & sunset chill"
+      },
+      {
+        id: "ponta-delgada", city: "Ponta Delgada (Azores)", country: "Portugal", region: "Atlantic", depth: "radar",
+        lat: 37.74, lon: -25.68, bestMonths: [5,6,7,8,9], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Emerald crater lakes, hot springs, and mid-ocean calm.",
+        seasonNote: "Mild Atlantic summer reveals hydrangea roads and clear volcanic rims.",
+        soundtrack: "Soft indie ambient & sea-mist piano"
+      },
+      {
+        id: "nizwa", city: "Nizwa", country: "Oman", region: "Middle East", depth: "radar",
+        lat: 22.93, lon: 57.53, bestMonths: [11,12,1,2,3], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "structured", "warm", "frontier"],
+        tagline: "Date-palm oases and honey-stone forts under Jebel Akhdar.",
+        seasonNote: "Cool mountain nights and brisk Friday goat-market mornings.",
+        soundtrack: "Minimal oud & desert night acoustics"
+      },
+      {
+        id: "gjirokaster", city: "Gjirokastër", country: "Albania", region: "Europe", depth: "radar",
+        lat: 40.07, lon: 20.14, bestMonths: [4,5,6,9,10], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Silver slate rooftops climbing steep stone Ottoman hillsides.",
+        seasonNote: "Warm, quiet lanes framed by emerald valley peaks.",
+        soundtrack: "Balkan brass softness & old-town strings"
+      },
+      {
+        id: "swakopmund", city: "Swakopmund", country: "Namibia", region: "Africa", depth: "radar",
+        lat: -22.68, lon: 14.53, bestMonths: [5,6,7,8,9,10], theme: "desert",
+        traits: ["nature", "water", "quiet", "spontaneous", "cool", "frontier"],
+        tagline: "Where ochre Namib dunes plunge directly into cold Atlantic fog.",
+        seasonNote: "Dry, crisp winter skies and haunting desert-meets-ocean light.",
+        soundtrack: "Expansive desert rock & foghorn ambient"
+      },
+      {
+        id: "tulum-bacalar", city: "Bacalar", country: "Mexico", region: "North America", depth: "radar",
+        lat: 18.68, lon: -88.39, bestMonths: [12,1,2,3,4], theme: "warm",
+        traits: ["nature", "water", "quiet", "spontaneous", "warm", "comfort"],
+        tagline: "Seven-shade freshwater lagoon without the resort-strip noise.",
+        seasonNote: "Calm, dry winter days ideal for wooden piers and sunrise swims.",
+        soundtrack: "Warm dub-chill & barefoot acoustic"
+      },
+      {
+        id: "alula", city: "AlUla", country: "Saudi Arabia", region: "Middle East", depth: "radar",
+        lat: 26.61, lon: 37.92, bestMonths: [11,12,1,2,3], theme: "desert",
+        traits: ["nature", "mountain", "quiet", "structured", "warm", "frontier"],
+        tagline: "Monolithic sandstone canyons carved with ancient Nabataean tombs.",
+        seasonNote: "Cool, clear winter days and astonishing stargazing nights.",
+        soundtrack: "Cinematic desert strings & slow percussion"
+      },
+      {
+        id: "tashkent-samarkand", city: "Samarkand", country: "Uzbekistan", region: "Central Asia", depth: "radar",
+        lat: 39.65, lon: 66.96, bestMonths: [4,5,9,10], theme: "desert",
+        traits: ["culture", "mountain", "social", "structured", "warm", "frontier"],
+        tagline: "Monumental cobalt tilework glowing under Central Asian sun.",
+        seasonNote: "Comfortable walking weather across grand Silk Road squares.",
+        soundtrack: "Warm acoustic percussion & hypnotic modal themes"
+      },
+      {
+        id: "takayama", city: "Takayama", country: "Japan", region: "East Asia", depth: "second",
+        lat: 36.15, lon: 137.25, bestMonths: [4,5,10,11,12,1,2], theme: "cool",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Dark-timber mountain streets, sake breweries, and alpine snow.",
+        seasonNote: "Equally magical in crisp autumn foliage or hushed winter snowfall.",
+        soundtrack: "Minimal acoustic piano & hearthside folk"
+      },
+      {
+        id: "puerto-varas", city: "Puerto Varas", country: "Chile", region: "South America", depth: "radar",
+        lat: -41.32, lon: -72.99, bestMonths: [1,2,3,11,12], theme: "cool",
+        traits: ["nature", "water", "quiet", "spontaneous", "cool", "comfort"],
+        tagline: "Snow-capped Osorno Volcano reflected across emerald lakes.",
+        seasonNote: "Bright Patagonian summer with long light over the water.",
+        soundtrack: "Quiet folk & rainy cabin guitar"
+      },
+      {
+        id: "galle", city: "Galle", country: "Sri Lanka", region: "South Asia", depth: "radar",
+        lat: 6.03, lon: 80.22, bestMonths: [12,1,2,3,4], theme: "warm",
+        traits: ["culture", "water", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Dutch-era sea ramparts, spice courtyards, and Indian Ocean surf.",
+        seasonNote: "Dry southwest coast winter brings calm sea breezes and bright sun.",
+        soundtrack: "Laid-back island dub & acoustic warmth"
+      },
+      {
+        id: "matera", city: "Matera", country: "Italy", region: "Europe", depth: "radar",
+        lat: 40.67, lon: 16.60, bestMonths: [4,5,6,9,10], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Ancient cave-carved stone town glowing amber at dusk.",
+        seasonNote: "Dry warmth across the ravine without intense southern summer glare.",
+        soundtrack: "Slow cinematic strings & warm acoustic"
+      },
+      {
+        id: "baku-sheki", city: "Sheki", country: "Azerbaijan", region: "Caucasus", depth: "radar",
+        lat: 41.19, lon: 47.17, bestMonths: [5,6,9,10], theme: "desert",
+        traits: ["culture", "mountain", "quiet", "spontaneous", "warm", "frontier"],
+        tagline: "Stained-glass khan palaces and Silk Road caravanserais in green hills.",
+        seasonNote: "Crisp foothill air and bright autumn walnut groves.",
+        soundtrack: "Warm acoustic mugham & soft travel folk"
+      }
+    ];
+
+    // Persistent State (safely wrapped)
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    const state = {
+      view: "setup", // setup | bracket | results
+      month: new Date().getMonth() + 1,
+      hubId: "any",
+      flightBand: "any",
+      depth: "all",
+      roundIndex: 0,
+      picks: {}, // axisId -> chosen trait key
+      visitedIds: loadStorage("atlas_bracket_visited", []),
+      savedIds: loadStorage("atlas_bracket_saved", []),
+      ranked: []
+    };
+
+    // Great-circle distance & flight hour estimate
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function estimateFlightHours(city, hubId) {
+      if (!hubId || hubId === "any") return null;
+      const hub = HUBS.find(h => h.id === hubId);
+      if (!hub || hub.lat == null) return null;
+      const km = haversineKm(hub.lat, hub.lon, city.lat, city.lon);
+      if (km < 80) return 0.5;
+      return Math.round(((km / 780) + 0.65) * 10) / 10;
+    }
+
+    function formatFlight(hrs) {
+      if (hrs === null) return "Global pick";
+      if (hrs < 1) return "~45m flight";
+      const h = Math.floor(hrs);
+      const m = Math.round((hrs - h) * 60);
+      return m >= 15 ? `~${h}h ${m}m` : `~${h}h`;
+    }
+
+    function matchesFlightBand(city) {
+      if (state.flightBand === "any" || state.hubId === "any") return true;
+      const hrs = estimateFlightHours(city, state.hubId);
+      if (hrs === null) return true;
+      if (state.flightBand === "short") return hrs < 4;
+      if (state.flightBand === "mid") return hrs >= 4 && hrs <= 8.2;
+      if (state.flightBand === "long") return hrs > 8;
+      return true;
+    }
+
+    function getFilteredPool(ignoreMonth = false) {
+      return CITIES.filter(c => {
+        if (state.visitedIds.includes(c.id)) return false;
+        if (state.depth !== "all" && c.depth !== state.depth) return false;
+        if (!matchesFlightBand(c)) return false;
+        if (!ignoreMonth && !c.bestMonths.includes(state.month)) return false;
+        return true;
+      });
+    }
+
+    function getAvailablePoolInfo() {
+      const strict = getFilteredPool(false);
+      if (strict.length >= 3) return { pool: strict, usedFallbackMonth: false };
+      const relaxed = getFilteredPool(true);
+      return { pool: relaxed.length > 0 ? relaxed : CITIES.filter(c => !state.visitedIds.includes(c.id)), usedFallbackMonth: true };
+    }
+
+    function depthBadgeInfo(depth) {
+      if (depth === "radar") return { label: "Off the Radar", cls: "bg-amber-100 text-amber-900 border-amber-200" };
+      if (depth === "second") return { label: "Second City", cls: "bg-teal-50 text-teal-900 border-teal-200" };
+      return { label: "Iconic", cls: "bg-stone-100 text-stone-800 border-stone-200" };
+    }
+
+    function computePersona() {
+      const p = state.picks;
+      if (p.axis_focus === "nature" && p.axis_novelty === "frontier") return "Off-Grid Explorer";
+      if (p.axis_focus === "nature" && p.axis_social === "quiet") return "Quiet Horizon Seeker";
+      if (p.axis_focus === "culture" && p.axis_pace === "spontaneous") return "Backstreet Drifter";
+      if (p.axis_focus === "culture" && p.axis_social === "social") return "Night Market Curator";
+      if (p.axis_geo === "water" && p.axis_temp === "warm") return "Sunlit Coast Wanderer";
+      if (p.axis_geo === "mountain" && p.axis_temp === "cool") return "Alpine Solitude Chaser";
+      return "Curious Nomad";
+    }
+
+    function scoreCities() {
+      const { pool } = getAvailablePoolInfo();
+      const activePicks = Object.values(state.picks).filter(Boolean);
+      const maxPossible = Math.max(1, activePicks.length * 10 + 14);
+
+      const scored = pool.map(city => {
+        let score = 0;
+        // Month bonus
+        if (city.bestMonths.includes(state.month)) score += 14;
+        else if (city.bestMonths.some(m => Math.abs(m - state.month) === 1 || Math.abs(m - state.month) === 11)) score += 5;
+
+        // Trait matches
+        const matchedTraits = [];
+        activePicks.forEach(t => {
+          if (city.traits.includes(t)) {
+            score += 10;
+            matchedTraits.push(t);
+          }
+        });
+
+        // Real random tie-break so identical filters/picks surface fresh cities each time
+        const tieBreak = Math.random() * 0.9;
+        const pct = Math.min(99, Math.max(62, Math.round((score / maxPossible) * 96)));
+        return { city, rawScore: score, score: score + tieBreak, pct, matchedTraits };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      // Avoid repeating the exact same #1 city when another top-tier match is tied
+      if (scored.length > 1 && state.lastHeroId && scored[0].city.id === state.lastHeroId) {
+        const tiedIdx = scored.findIndex((item, i) => i > 0 && item.rawScore === scored[0].rawScore);
+        if (tiedIdx > 0) {
+          const [alt] = scored.splice(tiedIdx, 1);
+          scored.unshift(alt);
+        }
+      }
+      state.lastHeroId = scored.length ? scored[0].city.id : null;
+      state.ranked = scored;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.getElementById("viewSetup").classList.toggle("hidden", viewName !== "setup");
+      document.getElementById("viewBracket").classList.toggle("hidden", viewName !== "bracket");
+      document.getElementById("viewResults").classList.toggle("hidden", viewName !== "results");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateBadges() {
+      document.getElementById("visitedCountBadge").textContent = state.visitedIds.length;
+      document.getElementById("savedCountBadge").textContent = state.savedIds.length;
+    }
+
+    function renderSetup() {
+      // Months
+      const monthGrid = document.getElementById("monthGrid");
+      monthGrid.innerHTML = MONTHS.map((m, i) => {
+        const num = i + 1;
+        const active = num === state.month;
+        return `<button data-month="${num}" class="pill py-2 rounded-xl text-xs font-semibold border ${active ? 'bg-[var(--ink)] text-white border-[var(--ink)]' : 'bg-[var(--bg)] text-[var(--ink)] border-transparent hover:border-[var(--line)]'}">${m}</button>`;
+      }).join("");
+      monthGrid.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.month = Number(btn.dataset.month);
+          renderSetup();
+        });
+      });
+
+      // Hubs
+      const depSelect = document.getElementById("departureSelect");
+      if (!depSelect.options.length) {
+        depSelect.innerHTML = HUBS.map(h => `<option value="${h.id}">${h.label}</option>`).join("");
+        depSelect.addEventListener("change", (e) => {
+          state.hubId = e.target.value;
+          if (state.hubId === "any") state.flightBand = "any";
+          renderSetup();
+        });
+      }
+      depSelect.value = state.hubId;
+
+      // Flight Bands
+      const fGroup = document.getElementById("flightBandGroup");
+      fGroup.innerHTML = FLIGHT_BANDS.map(b => {
+        const active = state.flightBand === b.id;
+        const disabled = state.hubId === "any" && b.id !== "any";
+        return `<button data-band="${b.id}" ${disabled ? 'disabled' : ''} class="pill px-2.5 py-2 rounded-xl text-left border ${active ? 'bg-[var(--ink)] text-white border-[var(--ink)]' : 'bg-[var(--bg)] border-transparent hover:border-[var(--line)]'} ${disabled ? 'opacity-40 cursor-not-allowed' : ''}">
+          <div class="text-xs font-semibold leading-tight">${b.label}</div>
+          <div class="text-[10px] ${active ? 'text-white/70' : 'text-[var(--muted)]'}">${b.sub}</div>
+        </button>`;
+      }).join("");
+      fGroup.querySelectorAll("button:not([disabled])").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.flightBand = btn.dataset.band;
+          renderSetup();
+        });
+      });
+
+      // Depth Tiers
+      const dGroup = document.getElementById("depthGroup");
+      dGroup.innerHTML = DEPTH_TIERS.map(d => {
+        const active = state.depth === d.id;
+        return `<button data-depth="${d.id}" class="pill px-3.5 py-2.5 rounded-xl text-left border ${active ? 'bg-[var(--ink)] text-white border-[var(--ink)]' : 'bg-[var(--bg)] border-transparent hover:border-[var(--line)]'}">
+          <div class="text-xs font-semibold">${d.label}</div>
+          <div class="text-[11px] ${active ? 'text-white/70' : 'text-[var(--muted)]'}">${d.sub}</div>
+        </button>`;
+      }).join("");
+      dGroup.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.depth = btn.dataset.depth;
+          renderSetup();
+        });
+      });
+
+      // Count & hint
+      const strict = getFilteredPool(false);
+      document.getElementById("monthLabelHint").textContent = `${MONTHS_FULL[state.month - 1]} · ${strict.length} prime picks`;
+      const poolEl = document.getElementById("poolCountText");
+      const { pool, usedFallbackMonth } = getAvailablePoolInfo();
+      poolEl.textContent = usedFallbackMonth ? `${pool.length} nearby-season cities` : `${pool.length} cities`;
+      document.getElementById("excludedSummaryText").textContent = state.visitedIds.length ? ` (${state.visitedIds.length} visited excluded)` : "";
+      document.getElementById("btnStartBracket").disabled = pool.length === 0;
+    }
+
+    function renderBracketRound() {
+      const round = ROUNDS[state.roundIndex];
+      document.getElementById("roundPill").textContent = `Round ${state.roundIndex + 1} of ${ROUNDS.length}`;
+      document.getElementById("bracketProgressBar").style.width = `${((state.roundIndex + 1) / ROUNDS.length) * 100}%`;
+      document.getElementById("bracketBackLabel").textContent = state.roundIndex === 0 ? "Filters" : "Previous";
+      document.getElementById("roundAxisTag").textContent = round.tag;
+      document.getElementById("roundQuestion").textContent = round.question;
+
+      const buildSide = (side) => {
+        const selected = state.picks[round.id] === side.key;
+        return `
+          <div class="w-10 h-10 rounded-xl shrink-0 ${selected ? 'bg-[var(--accent)] text-white' : 'bg-[var(--bg)] text-[var(--ink)]'} flex items-center justify-center">
+            <i data-lucide="${side.icon}" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <h3 class="font-display text-base sm:text-lg font-semibold leading-snug ${selected ? 'text-[var(--accent)]' : 'text-[var(--ink)]'}">${side.title}</h3>
+            <p class="text-xs text-[var(--muted)] leading-snug">${side.desc}</p>
+          </div>
+          <span class="sm:hidden shrink-0 w-7 h-7 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--muted)]">
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </span>
+        `;
+      };
+
+      document.getElementById("choiceLeft").innerHTML = buildSide(round.left, "left");
+      document.getElementById("choiceRight").innerHTML = buildSide(round.right, "right");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function pickRoundOption(traitKey) {
+      const round = ROUNDS[state.roundIndex];
+      state.picks[round.id] = traitKey;
+      if (state.roundIndex < ROUNDS.length - 1) {
+        state.roundIndex += 1;
+        renderBracketRound();
+      } else {
+        scoreCities();
+        renderResults();
+        switchView("results");
+      }
+    }
+
+    function renderResults() {
+      document.getElementById("resultMonthName").textContent = MONTHS_FULL[state.month - 1];
+      document.getElementById("personaLabel").textContent = computePersona();
+
+      // Sync quick selects
+      const rMonth = document.getElementById("resultMonthSelect");
+      if (!rMonth.options.length) {
+        rMonth.innerHTML = MONTHS_FULL.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
+        rMonth.addEventListener("change", (e) => {
+          state.month = Number(e.target.value);
+          scoreCities();
+          renderResults();
+        });
+      }
+      rMonth.value = String(state.month);
+      document.getElementById("resultDepthSelect").value = state.depth;
+      document.getElementById("resultFlightSelect").value = state.flightBand;
+
+      const heroEl = document.getElementById("heroResultCard");
+      const altEl = document.getElementById("runnerUpsGrid");
+
+      if (!state.ranked.length) {
+        heroEl.innerHTML = `<div class="p-8 text-center space-y-3">
+          <h3 class="font-display text-2xl font-semibold">No cities left under these filters</h3>
+          <p class="text-sm text-[var(--muted)]">Try widening your flight band, changing the depth tier, or clearing a few visited places.</p>
+        </div>`;
+        altEl.innerHTML = "";
+        return;
+      }
+
+      const top = state.ranked[0];
+      const c = top.city;
+      const badge = depthBadgeInfo(c.depth);
+      const flightText = formatFlight(estimateFlightHours(c, state.hubId));
+      const inSeason = c.bestMonths.includes(state.month);
+      const isSaved = state.savedIds.includes(c.id);
+      const meshClass = c.theme === "cool" ? "hero-mesh-cool" : c.theme === "desert" ? "hero-mesh-desert" : c.theme === "urban" ? "hero-mesh-urban" : "hero-mesh-warm";
+
+      heroEl.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-5">
+          <div class="${meshClass} lg:col-span-3 p-7 sm:p-10 text-white flex flex-col justify-between min-h-[280px]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 backdrop-blur-sm border border-white/25">${top.pct}% Match</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-[var(--ink)]">${badge.label}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/20 border border-white/20">${flightText}</span>
+            </div>
+
+            <div class="pt-10 space-y-2">
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">${c.region} · ${c.country}</p>
+              <h3 class="font-display text-4xl sm:text-5xl font-semibold leading-none tracking-tight">${c.city}</h3>
+              <p class="text-base text-white/90 max-w-lg pt-1">${c.tagline}</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white">
+            <div class="space-y-5">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--teal)] mb-1 flex items-center gap-1.5">
+                  <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                  ${inSeason ? `Prime season in ${MONTHS_FULL[state.month - 1]}` : `Shoulder pick for ${MONTHS_FULL[state.month - 1]}`}
+                </p>
+                <p class="text-sm text-[var(--ink)] leading-relaxed">${c.seasonNote}</p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)] flex items-center gap-1.5">
+                    <i data-lucide="music" class="w-3 h-3 text-[var(--accent)]"></i> Soundtrack Vibe
+                  </p>
+                  <a href="https://yarimu-maker.github.io/mood-player/" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-[var(--teal)] hover:underline whitespace-nowrap shrink-0">
+                    Mood Player <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                  </a>
+                </div>
+                <p class="text-xs font-medium text-[var(--ink)]">${c.soundtrack}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${c.bestMonths.map(m => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${m === state.month ? 'bg-[var(--accent)] text-white' : 'bg-[var(--bg)] text-[var(--muted)]'}">${MONTHS[m - 1]}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--line)]">
+              <button data-save="${c.id}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold border transition-colors ${isSaved ? 'bg-[var(--accent)] text-white border-[var(--accent)]' : 'bg-white text-[var(--ink)] border-[var(--line)] hover:border-[var(--ink)]'}">
+                <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
+                ${isSaved ? 'Saved' : 'Save city'}
+              </button>
+              <button data-mark-visited="${c.id}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold border border-[var(--line)] bg-[var(--bg)] hover:border-[var(--ink)] transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                Been here
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind hero actions
+      heroEl.querySelectorAll("[data-save]").forEach(btn => {
+        btn.addEventListener("click", () => toggleSaved(btn.dataset.save));
+      });
+      heroEl.querySelectorAll("[data-mark-visited]").forEach(btn => {
+        btn.addEventListener("click", () => markVisitedAndRefresh(btn.dataset.markVisited));
+      });
+
+      // Runner-ups (top 2-3)
+      const runners = state.ranked.slice(1, 3);
+      altEl.innerHTML = runners.map(item => {
+        const rc = item.city;
+        const rBadge = depthBadgeInfo(rc.depth);
+        const rFlight = formatFlight(estimateFlightHours(rc, state.hubId));
+        const rSaved = state.savedIds.includes(rc.id);
+        return `
+          <div class="bg-white border border-[var(--line)] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--ink)]/30 transition-colors">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${rBadge.cls}">${rBadge.label}</span>
+                <span class="text-xs font-semibold text-[var(--teal)]">${item.pct}% · ${rFlight}</span>
+              </div>
+              <div>
+                <h4 class="font-display text-2xl font-semibold leading-tight">${rc.city}<span class="text-[var(--muted)] font-normal text-lg">, ${rc.country}</span></h4>
+                <p class="text-xs text-[var(--muted)] mt-1 leading-relaxed">${rc.tagline}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-[var(--line)]">
+              <span class="text-[11px] text-[var(--muted)] flex items-center gap-1"><i data-lucide="music" class="w-3 h-3"></i> ${rc.soundtrack}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button data-save="${rc.id}" title="Save" class="w-8 h-8 rounded-full border flex items-center justify-center ${rSaved ? 'bg-[var(--accent)] text-white border-[var(--accent)]' : 'border-[var(--line)] hover:border-[var(--ink)]'}">
+                  <i data-lucide="${rSaved ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
+                </button>
+                <button data-mark-visited="${rc.id}" title="Been here" class="w-8 h-8 rounded-full border border-[var(--line)] bg-[var(--bg)] flex items-center justify-center hover:border-[var(--ink)]">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      altEl.querySelectorAll("[data-save]").forEach(btn => {
+        btn.addEventListener("click", () => toggleSaved(btn.dataset.save));
+      });
+      altEl.querySelectorAll("[data-mark-visited]").forEach(btn => {
+        btn.addEventListener("click", () => markVisitedAndRefresh(btn.dataset.markVisited));
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleSaved(cityId) {
+      const idx = state.savedIds.indexOf(cityId);
+      if (idx >= 0) {
+        state.savedIds.splice(idx, 1);
+        showToast("Removed from shortlist");
+      } else {
+        state.savedIds.push(cityId);
+        const city = CITIES.find(c => c.id === cityId);
+        showToast(`Saved ${city ? city.city : 'city'} to shortlist`);
+      }
+      saveStorage("atlas_bracket_saved", state.savedIds);
+      updateBadges();
+      if (state.view === "results") renderResults();
+      if (!document.getElementById("modalSaved").classList.contains("hidden")) renderSavedModal();
+    }
+
+    function markVisitedAndRefresh(cityId) {
+      if (!state.visitedIds.includes(cityId)) {
+        state.visitedIds.push(cityId);
+        saveStorage("atlas_bracket_visited", state.visitedIds);
+        const city = CITIES.find(c => c.id === cityId);
+        showToast(`${city ? city.city : 'City'} excluded from future picks`);
+      }
+      updateBadges();
+      renderSetup();
+      scoreCities();
+      renderResults();
+    }
+
+    function renderVisitedModal(query = "") {
+      const container = document.getElementById("visitedListContainer");
+      const q = query.trim().toLowerCase();
+      const items = CITIES.filter(c => !q || c.city.toLowerCase().includes(q) || c.country.toLowerCase().includes(q));
+      container.innerHTML = items.map(c => {
+        const checked = state.visitedIds.includes(c.id);
+        return `<button data-toggle-visited="${c.id}" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left text-xs transition-colors ${checked ? 'bg-teal-50 border-[var(--teal)] text-teal-950 font-semibold' : 'bg-[var(--bg)] border-transparent hover:border-[var(--line)]'}">
+          <span>${c.city} <span class="text-[var(--muted)] font-normal">· ${c.country}</span></span>
+          <i data-lucide="${checked ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${checked ? 'text-[var(--teal)]' : 'text-stone-400'}"></i>
+        </button>`;
+      }).join("");
+      container.querySelectorAll("[data-toggle-visited]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleVisited;
+          const idx = state.visitedIds.indexOf(id);
+          if (idx >= 0) state.visitedIds.splice(idx, 1);
+          else state.visitedIds.push(id);
+          saveStorage("atlas_bracket_visited", state.visitedIds);
+          updateBadges();
+          renderVisitedModal(document.getElementById("visitedSearchInput").value);
+          renderSetup();
+          if (state.view === "results") { scoreCities(); renderResults(); }
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSavedModal() {
+      const container = document.getElementById("savedListContainer");
+      if (!state.savedIds.length) {
+        container.innerHTML = `<div class="py-10 text-center text-sm text-[var(--muted)]">No saved cities yet. Finish a bracket and bookmark your favorites!</div>`;
+        return;
+      }
+      container.innerHTML = state.savedIds.map(id => {
+        const c = CITIES.find(x => x.id === id);
+        if (!c) return "";
+        const badge = depthBadgeInfo(c.depth);
+        return `<div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-display font-semibold text-base truncate">${c.city}, ${c.country}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${badge.cls}">${badge.label}</span>
+            </div>
+            <p class="text-xs text-[var(--muted)] truncate mt-0.5">${c.tagline}</p>
+          </div>
+          <button data-remove-saved="${c.id}" class="p-2 rounded-full hover:bg-white text-[var(--muted)] hover:text-[var(--accent)] shrink-0">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>`;
+      }).join("");
+      container.querySelectorAll("[data-remove-saved]").forEach(btn => {
+        btn.addEventListener("click", () => toggleSaved(btn.dataset.removeSaved));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event Wiring
+    document.getElementById("btnLogoHome").addEventListener("click", () => { renderSetup(); switchView("setup"); });
+    document.getElementById("btnStartBracket").addEventListener("click", () => {
+      state.roundIndex = 0;
+      state.picks = {};
+      renderBracketRound();
+      switchView("bracket");
+    });
+    document.getElementById("btnStartQuickSurprise").addEventListener("click", () => {
+      const { pool } = getAvailablePoolInfo();
+      if (!pool.length) return;
+      state.picks = {};
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      state.ranked = shuffled.map(city => ({ city, pct: 88, matchedTraits: [] }));
+      renderResults();
+      switchView("results");
+    });
+
+    document.getElementById("choiceLeft").addEventListener("click", () => pickRoundOption(ROUNDS[state.roundIndex].left.key));
+    document.getElementById("choiceRight").addEventListener("click", () => pickRoundOption(ROUNDS[state.roundIndex].right.key));
+    document.getElementById("btnRoundSkip").addEventListener("click", () => pickRoundOption(null));
+    document.getElementById("btnBracketBack").addEventListener("click", () => {
+      if (state.roundIndex === 0) switchView("setup");
+      else {
+        state.roundIndex -= 1;
+        renderBracketRound();
+      }
+    });
+
+    document.getElementById("btnTweakFilters").addEventListener("click", () => { renderSetup(); switchView("setup"); });
+    document.getElementById("btnRetakeBracket").addEventListener("click", () => {
+      state.roundIndex = 0;
+      state.picks = {};
+      renderBracketRound();
+      switchView("bracket");
+    });
+
+    document.getElementById("resultDepthSelect").addEventListener("change", (e) => {
+      state.depth = e.target.value;
+      scoreCities();
+      renderResults();
+    });
+    document.getElementById("resultFlightSelect").addEventListener("change", (e) => {
+      if (e.target.value !== "any" && state.hubId === "any") {
+        showToast("Pick a departing hub in Filters to use flight bands.");
+        e.target.value = "any";
+        return;
+      }
+      state.flightBand = e.target.value;
+      scoreCities();
+      renderResults();
+    });
+
+    // Keyboard shortcuts in bracket view
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "bracket") return;
+      if (e.key === "ArrowLeft") pickRoundOption(ROUNDS[state.roundIndex].left.key);
+      if (e.key === "ArrowRight") pickRoundOption(ROUNDS[state.roundIndex].right.key);
+    });
+
+    // Modals
+    document.getElementById("btnOpenVisited").addEventListener("click", () => {
+      document.getElementById("modalVisited").classList.remove("hidden");
+      renderVisitedModal(document.getElementById("visitedSearchInput").value);
+    });
+    document.getElementById("btnCloseVisited").addEventListener("click", () => document.getElementById("modalVisited").classList.add("hidden"));
+    document.getElementById("visitedSearchInput").addEventListener("input", (e) => renderVisitedModal(e.target.value));
+    document.getElementById("btnClearVisited").addEventListener("click", () => {
+      state.visitedIds = [];
+      saveStorage("atlas_bracket_visited", []);
+      updateBadges();
+      renderVisitedModal(document.getElementById("visitedSearchInput").value);
+      renderSetup();
+      if (state.view === "results") { scoreCities(); renderResults(); }
+    });
+
+    document.getElementById("btnOpenSaved").addEventListener("click", () => {
+      document.getElementById("modalSaved").classList.remove("hidden");
+      renderSavedModal();
+    });
+    document.getElementById("btnCloseSaved").addEventListener("click", () => document.getElementById("modalSaved").classList.add("hidden"));
+
+    // Close modals on backdrop click
+    ["modalVisited", "modalSaved"].forEach(id => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) e.target.classList.add("hidden");
+      });
+    });
+
+    // Init
+    updateBadges();
+    renderSetup();
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
