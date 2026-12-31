@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mint Viento Studio — Links</title>
-  <meta name="description" content="Travel guides, illustrated books, watercolor clipart, and playful web apps by Mint Viento Studio." />
+  <meta name="description" content="Travel guides, illustrated books, language story games, quizzes, and music apps by Mint Viento Studio." />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 
     :root {
       --bg: #F6F3EE;
@@ -21,7 +21,7 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
       background-color: var(--bg);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
@@ -38,13 +38,25 @@
     .link-card:active {
       transform: scale(0.99);
     }
+
+    .lang-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between px-4 py-8 sm:py-12">
+<body class="min-h-screen flex flex-col items-center justify-between px-4 py-7 sm:py-10">
 
   <main class="w-full max-w-md space-y-5">
     <!-- Profile Header -->
-    <header class="text-center space-y-2.5">
+    <header class="text-center space-y-2">
       <div class="w-12 h-12 mx-auto rounded-full bg-[var(--ink)] text-white flex items-center justify-center shadow-sm">
         <i data-lucide="compass" class="w-5 h-5"></i>
       </div>
@@ -56,82 +68,152 @@
       </div>
     </header>
 
-    <!-- Interactive Apps (2×2 compact grid + full-width story game) -->
+    <!-- 1. Story Games -->
     <section class="space-y-2">
-      <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">Interactive Apps</h2>
+      <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">English Story Games</h2>
+
+      <a href="https://yarimu-maker.github.io/tokyo_table/" target="_blank" rel="noopener noreferrer"
+         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
+        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center gap-1.5">
+            <span class="text-[13px] font-semibold leading-tight truncate">Table for One, Maybe Two</span>
+            <span class="lang-tag">TOKYO</span>
+          </span>
+          <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Tokyo English story · 6 endings</span>
+        </span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+      </a>
+
+      <a href="https://yarimu-maker.github.io/madrid/" target="_blank" rel="noopener noreferrer"
+         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
+        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
+          <i data-lucide="plane" class="w-4 h-4"></i>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-center gap-1.5">
+            <span class="text-[13px] font-semibold leading-tight truncate">마드리드 여행에서 벌어진 일</span>
+            <span class="lang-tag">SPAIN</span>
+          </span>
+          <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">스페인 여행 영어 회화 스토리 · 엔딩 7장</span>
+        </span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+      </a>
+    </section>
+
+    <!-- 2. Travel & Mood Quizzes (2×2 grid) -->
+    <section class="space-y-2">
+      <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">Travel &amp; Mood Quizzes</h2>
 
       <div class="grid grid-cols-2 gap-2.5">
         <a href="https://yarimu-maker.github.io/atlas-bracket/" target="_blank" rel="noopener noreferrer"
-           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[86px]">
           <div class="flex items-center justify-between">
             <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
               <i data-lucide="map-pin" class="w-4 h-4"></i>
             </span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
+            <span class="lang-tag">EN</span>
           </div>
-          <div class="mt-2.5">
+          <div class="mt-2">
             <span class="block text-[13px] font-semibold leading-tight">Atlas Bracket</span>
             <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Next city in 6 picks</span>
           </div>
         </a>
 
+        <a href="https://pickle.com/s/jSRjH1vQhC4TLiIz8S2yAg" target="_blank" rel="noopener noreferrer"
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[86px]">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+            </span>
+            <span class="lang-tag">KR</span>
+          </div>
+          <div class="mt-2">
+            <span class="block text-[13px] font-semibold leading-tight">다음 여행지는?</span>
+            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">93곳 중 여행지 찾기</span>
+          </div>
+        </a>
+
+        <a href="https://pickle.com/s/EdNTo6dIquuCdQsm0jWmGQ" target="_blank" rel="noopener noreferrer"
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[86px]">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+              <i data-lucide="coffee" class="w-4 h-4"></i>
+            </span>
+            <span class="lang-tag">KR/EN</span>
+          </div>
+          <div class="mt-2">
+            <span class="block text-[13px] font-semibold leading-tight">오늘의 나</span>
+            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">커피·티·칵테일·여행지</span>
+          </div>
+        </a>
+
         <a href="https://mintviento-cocktails.netlify.app/" target="_blank" rel="noopener noreferrer"
-           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[86px]">
           <div class="flex items-center justify-between">
             <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
               <i data-lucide="martini" class="w-4 h-4"></i>
             </span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
+            <span class="lang-tag">KR/EN</span>
           </div>
-          <div class="mt-2.5">
+          <div class="mt-2">
             <span class="block text-[13px] font-semibold leading-tight">Cocktail Quiz</span>
             <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Flavor matching game</span>
           </div>
         </a>
+      </div>
+    </section>
 
-        <a href="https://yarimu-maker.github.io/aerrhythm/" target="_blank" rel="noopener noreferrer"
-           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
-          <div class="flex items-center justify-between">
-            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
-              <i data-lucide="music" class="w-4 h-4"></i>
-            </span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
-          </div>
-          <div class="mt-2.5">
-            <span class="block text-[13px] font-semibold leading-tight">AerRhythm</span>
-            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Play the rhythm game</span>
-          </div>
-        </a>
+    <!-- 3. Music & Play -->
+    <section class="space-y-2">
+      <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">Music &amp; Play</h2>
 
+      <div class="grid grid-cols-2 gap-2.5">
         <a href="https://yarimu-maker.github.io/mood-player/" target="_blank" rel="noopener noreferrer"
-           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[82px]">
           <div class="flex items-center justify-between">
             <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
               <i data-lucide="headphones" class="w-4 h-4"></i>
             </span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
+            <span class="lang-tag">EN</span>
           </div>
-          <div class="mt-2.5">
+          <div class="mt-2">
             <span class="block text-[13px] font-semibold leading-tight">Mood Player</span>
             <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Songs for your mood</span>
           </div>
         </a>
 
-        <a href="https://yarimu-maker.github.io/tokyo_table/" target="_blank" rel="noopener noreferrer"
-           class="link-card col-span-2 flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
-          <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-[13px] font-semibold leading-tight">Table for One, Maybe Two</span>
-            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Tokyo English story game · 6 endings</span>
-          </span>
-          <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+        <a href="https://pickle.com/s/6ub-jjSUp8MLAy8K3eGo0Q" target="_blank" rel="noopener noreferrer"
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[82px]">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+              <i data-lucide="disc-3" class="w-4 h-4"></i>
+            </span>
+            <span class="lang-tag">KR</span>
+          </div>
+          <div class="mt-2">
+            <span class="block text-[13px] font-semibold leading-tight">무드 플레이어</span>
+            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">290곡 기분별 추천</span>
+          </div>
         </a>
       </div>
+
+      <a href="https://yarimu-maker.github.io/aerrhythm/" target="_blank" rel="noopener noreferrer"
+         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
+        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+          <i data-lucide="music" class="w-4 h-4"></i>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[13px] font-semibold leading-tight">AerRhythm</span>
+          <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Play the rhythm game</span>
+        </span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+      </a>
     </section>
 
-    <!-- Guides, Books & Shop -->
+    <!-- 4. Guides, Books & Shop -->
     <section class="space-y-2">
       <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">Guides, Books &amp; Shop</h2>
 
