@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mint Viento Studio — Links</title>
+  <meta name="description" content="Travel guides, illustrated books, watercolor clipart, and playful web apps by Mint Viento Studio." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #F6F3EE;
+      --surface: #FFFFFF;
+      --ink: #1F2421;
+      --muted: #646B66;
+      --line: #E4DDD2;
+      --accent: #C25E3F;
+      --teal: #2F6F6B;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .link-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -12px rgba(31, 36, 33, 0.18);
+      border-color: var(--accent);
+    }
+    .link-card:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between px-4 py-8 sm:py-12">
+
+  <main class="w-full max-w-md space-y-5">
+    <!-- Profile Header -->
+    <header class="text-center space-y-2.5">
+      <div class="w-12 h-12 mx-auto rounded-full bg-[var(--ink)] text-white flex items-center justify-center shadow-sm">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+      </div>
+      <div class="space-y-0.5">
+        <h1 class="text-xl font-bold tracking-tight">Mint Viento Studio</h1>
+        <p class="text-xs text-[var(--muted)] leading-relaxed">
+          Travel guides, illustrated books &amp; free interactive apps.
+        </p>
+      </div>
+    </header>
+
+    <!-- Interactive Apps (2×2 compact grid + full-width story game) -->
+    <section class="space-y-2">
+      <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">Interactive Apps</h2>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="https://yarimu-maker.github.io/atlas-bracket/" target="_blank" rel="noopener noreferrer"
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
+          </div>
+          <div class="mt-2.5">
+            <span class="block text-[13px] font-semibold leading-tight">Atlas Bracket</span>
+            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Next city in 6 picks</span>
+          </div>
+        </a>
+
+        <a href="https://mintviento-cocktails.netlify.app/" target="_blank" rel="noopener noreferrer"
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
+              <i data-lucide="martini" class="w-4 h-4"></i>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
+          </div>
+          <div class="mt-2.5">
+            <span class="block text-[13px] font-semibold leading-tight">Cocktail Quiz</span>
+            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Flavor matching game</span>
+          </div>
+        </a>
+
+        <a href="https://yarimu-maker.github.io/aerrhythm/" target="_blank" rel="noopener noreferrer"
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+              <i data-lucide="music" class="w-4 h-4"></i>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
+          </div>
+          <div class="mt-2.5">
+            <span class="block text-[13px] font-semibold leading-tight">AerRhythm</span>
+            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Play the rhythm game</span>
+          </div>
+        </a>
+
+        <a href="https://yarimu-maker.github.io/mood-player/" target="_blank" rel="noopener noreferrer"
+           class="link-card flex flex-col justify-between bg-white border border-[var(--line)] rounded-2xl p-3 min-h-[88px]">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
+              <i data-lucide="headphones" class="w-4 h-4"></i>
+            </span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[var(--muted)] shrink-0"></i>
+          </div>
+          <div class="mt-2.5">
+            <span class="block text-[13px] font-semibold leading-tight">Mood Player</span>
+            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Songs for your mood</span>
+          </div>
+        </a>
+
+        <a href="https://yarimu-maker.github.io/tokyo_table/" target="_blank" rel="noopener noreferrer"
+           class="link-card col-span-2 flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
+          <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[13px] font-semibold leading-tight">Table for One, Maybe Two</span>
+            <span class="block text-[11px] text-[var(--muted)] truncate mt-0.5">Tokyo English story game · 6 endings</span>
+          </span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Guides, Books & Shop -->
+    <section class="space-y-2">
+      <h2 class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)] px-1">Guides, Books &amp; Shop</h2>
+
+      <a href="https://www.etsy.com/shop/MintVientoStudio" target="_blank" rel="noopener noreferrer"
+         class="link-card flex items-center gap-3 bg-[var(--ink)] text-white border border-[var(--ink)] rounded-2xl p-3 hover:bg-[var(--accent)] hover:border-[var(--accent)]">
+        <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <i data-lucide="store" class="w-4 h-4"></i>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold leading-tight">Mint Viento Studio on Etsy</span>
+          <span class="block text-xs text-white/75 truncate mt-0.5">Clipart packs &amp; travel guides</span>
+        </span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-white/80 shrink-0"></i>
+      </a>
+
+      <a href="https://yarimu.gumroad.com" target="_blank" rel="noopener noreferrer"
+         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
+        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+          <i data-lucide="gift" class="w-4 h-4"></i>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold leading-tight">Mint Viento on Gumroad</span>
+          <span class="block text-xs text-[var(--muted)] truncate mt-0.5">Freebies ($0+), printables &amp; books</span>
+        </span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+      </a>
+
+      <a href="https://www.etsy.com/listing/4639698509/rishikesh-or-mysuru-yoga-in-india-field" target="_blank" rel="noopener noreferrer"
+         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
+        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--teal)] flex items-center justify-center shrink-0">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold leading-tight">India Yoga Field Guide</span>
+          <span class="block text-xs text-[var(--muted)] truncate mt-0.5">Rishikesh or Mysuru · Etsy PDF</span>
+        </span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+      </a>
+
+      <a href="https://yarimu.gumroad.com/l/never-lost" target="_blank" rel="noopener noreferrer"
+         class="link-card flex items-center gap-3 bg-white border border-[var(--line)] rounded-2xl p-3">
+        <span class="w-9 h-9 rounded-xl bg-[var(--bg)] text-[var(--accent)] flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-sm font-semibold leading-tight">Never Lost</span>
+          <span class="block text-xs text-[var(--muted)] truncate mt-0.5">Illustrated picture book · $0+ Gumroad</span>
+        </span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4 text-[var(--muted)] shrink-0"></i>
+      </a>
+    </section>
+
+    <!-- Compact Social Pills -->
+    <nav aria-label="Social links" class="flex items-center justify-center gap-2.5 pt-1">
+      <a href="https://youtube.com/@mintviento" target="_blank" rel="noopener noreferrer"
+         class="link-card inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[var(--line)] text-xs font-medium text-[var(--ink)]">
+        <i data-lucide="play" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
+        <span>YouTube</span>
+      </a>
+      <a href="https://www.pinterest.com/mintviento/" target="_blank" rel="noopener noreferrer"
+         class="link-card inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[var(--line)] text-xs font-medium text-[var(--ink)]">
+        <i data-lucide="bookmark" class="w-3.5 h-3.5 text-[var(--teal)]"></i>
+        <span>Pinterest</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="pt-6 text-center text-[11px] text-[var(--muted)]">
+    <span>&copy; Mint Viento Studio</span>
+  </footer>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
